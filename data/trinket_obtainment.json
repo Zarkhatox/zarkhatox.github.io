@@ -1,0 +1,79 @@
+{
+  "version": "Repentance+",
+  "sources": [
+    {
+      "id": "chests", "fr": "Coffres : tirage aléatoire", "en": "Chests: random drops", "icon": "data/reference_icons/10023.png", "random": true, "items": [145],
+      "note_fr": "Les coffres utilisent le tirage commun des trinkets : liste indicative des candidats, soumise aux déblocages et aux règles de la partie. Perfection a une obtention spéciale.",
+      "note_en": "Chests use the shared trinket draw: indicative candidates, subject to unlocks and run rules. Perfection has a special source.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Trinkets", "https://bindingofisaacrebirth.wiki.gg/wiki/Perfection"]
+    },
+    {
+      "id": "room", "fr": "Récompense de salle", "en": "Room clear reward", "icon": "data/reference_icons/10008.png", "random": true, "items": [145],
+      "note_fr": "Une salle peut donner un trinket du tirage commun. Liste indicative des candidats : déblocages et règles de la partie peuvent limiter les résultats.",
+      "note_en": "A room clear can drop a trinket from the shared draw. Indicative candidates: unlocks and run rules can limit results.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Trinkets", "https://bindingofisaacrebirth.wiki.gg/wiki/Perfection"]
+    },
+    {
+      "id": "momsbox", "fr": "Mom’s Box", "en": "Mom’s Box", "icon": "data/items/collectibles_439.png", "random": true, "items": [145],
+      "note_fr": "Mom’s Box donne un trinket du tirage commun. Liste indicative des candidats : déblocages et règles de la partie peuvent limiter les résultats.",
+      "note_en": "Mom’s Box gives a trinket from the shared draw. Indicative candidates: unlocks and run rules can limit results.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Mom%27s_Box", "https://bindingofisaacrebirth.wiki.gg/wiki/Perfection"]
+    },
+    {
+      "id": "secretshop", "fr": "Boutique secrète", "en": "Secret Shop", "icon": "data/items/collectibles_602.png", "random": true, "items": [145],
+      "note_fr": "La boutique secrète accessible avec Member Card peut vendre un trinket. Liste indicative du tirage commun, soumise aux déblocages et aux règles de la partie.",
+      "note_en": "The secret shop accessed with Member Card can sell a trinket. Indicative shared-draw candidates, subject to unlocks and run rules.",
+      "references": ["https://isaacrebirth.wiki/rooms/secret-shop", "https://bindingofisaacrebirth.wiki.gg/wiki/Perfection"]
+    },
+    {
+      "id": "poop", "fr": "Crottes", "en": "Poop", "icon": "data/icons/2.png", "items": [2],
+      "note_fr": "Petrified Poop peut apparaître en détruisant des crottes.", "note_en": "Petrified Poop can drop from destroyed poop.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Petrified_Poop"]
+    },
+    {
+      "id": "mushrooms", "fr": "Champignons", "en": "Mushrooms", "icon": "data/icons/32.png", "items": [32],
+      "note_fr": "Liberty Cap peut apparaître en détruisant des champignons.", "note_en": "Liberty Cap can drop from destroyed mushrooms.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Liberty_Cap"]
+    },
+    {
+      "id": "urns", "fr": "Urnes", "en": "Urns", "icon": "data/icons/1.png", "items": [1],
+      "note_fr": "Swallowed Penny peut apparaître en détruisant des urnes.", "note_en": "Swallowed Penny can drop from destroyed urns.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Swallowed_Penny"]
+    },
+    {
+      "id": "shopkeepers", "fr": "Marchands spéciaux", "en": "Special shopkeepers", "icon": "data/icons/24.png", "items": [1, 24],
+      "note_fr": "Swallowed Penny et Butt Penny peuvent apparaître en détruisant des marchands spéciaux.", "note_en": "Swallowed Penny and Butt Penny can drop from special shopkeepers.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Swallowed_Penny", "https://bindingofisaacrebirth.wiki.gg/wiki/Butt_Penny"]
+    },
+    {
+      "id": "buckets", "fr": "Seaux", "en": "Buckets", "icon": "data/icons/1.png", "items": [1, 24],
+      "note_fr": "Swallowed Penny peut venir des seaux de Downpour ; Butt Penny, de ceux de Dross.", "note_en": "Swallowed Penny can drop from Downpour buckets; Butt Penny from Dross buckets.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Swallowed_Penny", "https://bindingofisaacrebirth.wiki.gg/wiki/Butt_Penny"]
+    },
+    {
+      "id": "polyps", "fr": "Polypes", "en": "Polyps", "icon": "data/icons/86.png", "items": [33, 86],
+      "note_fr": "Les polypes peuvent donner Umbilical Cord hors de Corpse et Lil Larva dans Corpse.", "note_en": "Polyps can drop Umbilical Cord outside Corpse and Lil Larva in Corpse.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Umbilical_Cord", "https://bindingofisaacrebirth.wiki.gg/wiki/Lil_Larva"]
+    },
+    {
+      "id": "divorce", "fr": "Divorce Papers", "en": "Divorce Papers", "icon": "data/items/collectibles_547.png", "items": [21],
+      "note_fr": "Divorce Papers fait apparaître Mysterious Paper sous certaines conditions.", "note_en": "Divorce Papers spawns Mysterious Paper under certain conditions.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Divorce_Papers"]
+    },
+    {
+      "id": "ultrapride", "fr": "Ultra Pride", "en": "Ultra Pride", "icon": "data/icons/61.png", "items": [61],
+      "note_fr": "The Left Hand apparaît si Edmund est tué en dernier.", "note_en": "The Left Hand drops when Edmund is killed last.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/The_Left_Hand"]
+    },
+    {
+      "id": "siren", "fr": "The Siren", "en": "The Siren", "icon": "data/icons/141.png", "items": [141],
+      "note_fr": "En Repentance+, The Siren peut laisser Forgotten Lullaby après sa défaite.", "note_en": "In Repentance+, The Siren can drop Forgotten Lullaby when defeated.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Forgotten_Lullaby"]
+    },
+    {
+      "id": "perfection", "fr": "Trois étages sans dégâts", "en": "Three floors without damage", "icon": "data/icons/145.png", "items": [145],
+      "note_fr": "Perfection apparaît après trois étages consécutifs terminés sans subir de dégâts.", "note_en": "Perfection appears after three consecutive floors cleared without taking damage.",
+      "references": ["https://bindingofisaacrebirth.wiki.gg/wiki/Perfection"]
+    }
+  ]
+}
