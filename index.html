@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d7c8a9">
+  <meta name="description" content="Un compagnon non officiel pour explorer les objets, trinkets et personnages de The Binding of Isaac: Repentance+.">
+  <title>Wikisaac — Repentance+</title>
+  <link rel="icon" type="image/png" href="assets/isaac-head.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="scene.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="web-app">
+  <header class="topbar">
+    <div class="brand"><canvas class="brand-mark" width="64" height="64" aria-hidden="true"></canvas><div><strong>WIKISAAC</strong><small>REPENTANCE +</small></div></div>
+    <nav id="navigation" aria-label="Catégories"></nav>
+    <div class="top-actions"><button id="feedback-button" class="feedback-button" type="button">Effectuer un retour</button><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher un objet..." autocomplete="off" aria-label="Rechercher"></label><button id="settings-button" class="icon-button" aria-label="Options" title="Options">⚙</button></div>
+  </header>
+  <main>
+    <div class="scene-shell">
+      <canvas id="scene" tabindex="0" aria-label="Grilles des objets. Utilisez les boutons de catégories et la recherche pour naviguer."></canvas>
+      <div id="item-pool-buttons" class="scene-filter-buttons pool-scene-buttons" role="group" aria-label="Pools d’objets passifs"></div>
+      <div id="active-pool-buttons" class="scene-filter-buttons pool-scene-buttons" role="group" aria-label="Pools d’objets actifs"></div>
+      <div id="trinket-buttons" class="scene-filter-buttons trinket-buttons" role="group" aria-label="Sources des trinkets"></div>
+      <div id="ad-slot" class="ad-slot" role="region" aria-label="Espace publicitaire"></div>
+      <div class="scene-controls"><button id="zoom-out" aria-label="Dézoomer">−</button><span id="zoom-label">1×</span><button id="zoom-in" aria-label="Zoomer">+</button><button id="home" class="home-button" aria-label="Recentrer" title="Recentrer">⌂</button></div>
+      <div class="scene-status" id="status" role="status">Chargement du grimoire…</div>
+    </div>
+    <aside id="detail" class="detail" aria-live="polite" hidden></aside>
+  </main>
+  <dialog id="settings"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">PERSONNALISATION</span><h2>Options</h2></div><button class="close-button" aria-label="Fermer">×</button></div><label>Langue / Language<select id="language"><option value="fr">Français</option><option value="en">English</option></select></label><label>Version du jeu / Game version<select id="version"><option value="plus">Repentance+</option><option value="rep">Repentance</option><option value="all">Toutes les versions / All versions</option></select></label><p class="settings-note">Les réglages sont conservés dans ce navigateur.</p><a href="credits.html">Sources et crédits →</a></form></dialog>
+  <noscript>Cette application nécessite JavaScript pour afficher les fiches.</noscript>
+</body>
+</html>

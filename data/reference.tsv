@@ -1,0 +1,30 @@
+10001	pickup	coin	Penny	Pièce	Adds 1 coin.	Ajoute 1 pièce.
+10002	pickup	coin	Nickel	Pièce de 5	Adds 5 coins.	Ajoute 5 pièces.
+10003	pickup	coin	Dime	Pièce de 10	Adds 10 coins.	Ajoute 10 pièces.
+10004	pickup	coin	Double Penny	Double pièce	Adds 2 coins.	Ajoute 2 pièces.
+10005	pickup	coin	Lucky Penny	Pièce porte-bonheur	Adds 1 coin and 1 luck.	Ajoute 1 pièce et 1 de chance.
+10006	pickup	coin	Sticky Nickel	Pièce collante	Adds 5 coins after an explosion dislodges it.	Ajoute 5 pièces après avoir été décollée par une explosion.
+10007	pickup	coin	Golden Penny	Pièce dorée	Adds 1 coin and can reappear elsewhere in the room.	Ajoute 1 pièce et peut réapparaître ailleurs dans la salle.
+10008	pickup	key	Key	Clé	Adds 1 key, used to open locked doors and chests.	Ajoute 1 clé, utilisée pour ouvrir des portes et coffres verrouillés.
+10009	pickup	key	Double Key	Double clé	Adds 2 keys.	Ajoute 2 clés.
+10010	pickup	key	Golden Key	Clé dorée	Keys can be used without spending them for the current floor.	Permet d’utiliser des clés sans les dépenser pendant l’étage en cours.
+10011	pickup	key	Charged Key	Clé chargée	Adds 1 key and recharges the active item.	Ajoute 1 clé et recharge l’objet actif.
+10012	pickup	bomb	Bomb	Bombe	Adds 1 bomb. Bombs damage enemies and destroy certain obstacles.	Ajoute 1 bombe. Les bombes blessent les ennemis et détruisent certains obstacles.
+10013	pickup	bomb	Double Bomb	Double bombe	Adds 2 bombs.	Ajoute 2 bombes.
+10014	pickup	bomb	Golden Bomb	Bombe dorée	Bombs can be placed without spending them for the current floor.	Permet de poser des bombes sans les dépenser pendant l’étage en cours.
+10015	pickup	heart	Red Heart	Cœur rouge	Restores one red heart container.	Remplit un réceptacle de cœur rouge.
+10016	pickup	heart	Soul Heart	Cœur d’âme	Adds temporary health outside red heart containers.	Ajoute de la vie temporaire en dehors des réceptacles rouges.
+10017	pickup	heart	Black Heart	Cœur noir	Adds temporary health and damages enemies when depleted.	Ajoute de la vie temporaire et blesse les ennemis lorsqu’il est perdu.
+10018	pickup	heart	Eternal Heart	Cœur éternel	Two eternal hearts, or one carried to the next floor, grant a heart container.	Deux cœurs éternels, ou un conservé jusqu’à l’étage suivant, donnent un réceptacle.
+10019	pickup	heart	Bone Heart	Cœur d’os	Adds a fragile heart container that can hold red health.	Ajoute un réceptacle fragile pouvant contenir de la vie rouge.
+10020	pickup	battery	Battery	Batterie	Recharges the active item.	Recharge l’objet actif.
+10021	pickup	pill	Pill	Pilule	A consumable with an effect identified when used.	Un consommable dont l’effet est identifié à l’utilisation.
+10022	pickup	card	Card	Carte	A consumable with a one-use effect.	Un consommable à effet unique.
+10023	pickup	chest	Chest	Coffre	A container that may hold pickups or other rewards.	Un contenant pouvant renfermer des objets à ramasser ou d’autres récompenses.
+10024	stat	speed	Speed	Vitesse	Controls movement speed.	Détermine la vitesse de déplacement.
+10025	stat	damage	Damage	Dégâts	Damage dealt by each tear; other attacks can use different formulas.	Dégâts infligés par chaque larme ; les autres attaques peuvent utiliser une formule différente.
+10026	stat	tears	Tears	Cadence de tir	Controls the frequency of tears fired per second.	Détermine la fréquence des larmes tirées par seconde.
+10027	stat	range	Range	Portée	Controls how far tears travel before falling.	Détermine la distance parcourue par les larmes avant de tomber.
+10028	stat	shot	Shot Speed	Vitesse des larmes	Controls the travel speed of tears, not their firing frequency.	Détermine la vitesse de déplacement des larmes, distincte de leur cadence.
+10029	stat	luck	Luck	Chance	Influences certain random effects, including some tear effects and room rewards.	Influe sur certains effets aléatoires, notamment des effets de larmes et récompenses de salle.
+10030	stat	heart	Health	Vie	The character’s available health and heart containers.	Les points de vie et les réceptacles de cœur du personnage.
