@@ -1,6 +1,6 @@
-# Wikisaac — v0.1.0 alpha
+# Wikisaac — v0.1.1 alpha
 
-Wikisaac est un compagnon web non officiel pour The Binding of Isaac: Repentance+. Il permet de parcourir les objets, trinkets, ramassables et personnages, de rechercher une fiche et de filtrer les objets par pool. L’interface propose le français et l’anglais ainsi qu’un choix de version du jeu.
+Wikisaac est un compagnon web non officiel pour The Binding of Isaac: Repentance+. Il permet de parcourir les objets, trinkets, ramassables et personnages, de rechercher une fiche et de filtrer les objets passifs et activables par pool grâce aux boutons situés au-dessus des objets passifs. L’interface propose le français et l’anglais ainsi qu’un choix de version du jeu.
 
 Cette première version est une alpha : les données et traductions peuvent être incomplètes ou contenir des erreurs. Les sources et crédits sont indiqués dans l’application.
 

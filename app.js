@@ -117,9 +117,9 @@
     outer.append(sprite); return outer;
   }
   function buildPools() {
-    for (const [id,fr,en] of [['item-pool-buttons','Pools d’objets passifs','Passive item pools'],['active-pool-buttons','Pools d’objets actifs','Active item pools']]) {
-      const container=$(id); container.replaceChildren(); container.setAttribute('aria-label',tr(fr,en));
-      for (const pool of [null,...state.pools]) {
+    const container=$('item-pool-buttons'); container.replaceChildren();
+    container.setAttribute('aria-label',tr('Pools d’objets','Item pools'));
+    for (const pool of [null,...state.pools]) {
       const button=make('button');
       const label=pool ? pool[state.lang] : tr('Tous les objets','All items');
       if (pool) button.append(poolIcon(pool));
@@ -127,7 +127,6 @@
       button.append(make('span','trinket-tooltip',label));
       button.type='button'; button.dataset.pool=pool?.id || ''; button.setAttribute('aria-label',label);
       button.addEventListener('click',()=>selectPool(pool)); container.append(button);
-      }
     }
     updatePoolButtons();
   }
@@ -295,10 +294,8 @@
     $('ad-slot').style.transform=`translate(${adX}px,${adY}px) scale(${state.scale})`;
     const filterX=Math.round(state.x*state.dpr)/state.dpr, filterY=Math.round((state.y+trinketSourcesTop*state.scale)*state.dpr)/state.dpr;
     $('trinket-buttons').style.transform=`translate(${filterX}px,${filterY}px) scale(${state.scale})`;
-    for (const [id,key] of [['item-pool-buttons','items'],['active-pool-buttons','active']]) {
-      const group=groups.find(g=>g.key===key), x=Math.round((state.x+group.x*state.scale)*state.dpr)/state.dpr;
-      $(id).style.transform=`translate(${x}px,${filterY}px) scale(${state.scale})`;
-    }
+    const itemGroup=groups.find(g=>g.key==='items'), itemFilterX=Math.round((state.x+itemGroup.x*state.scale)*state.dpr)/state.dpr;
+    $('item-pool-buttons').style.transform=`translate(${itemFilterX}px,${filterY}px) scale(${state.scale})`;
     ctx.setTransform(state.dpr,0,0,state.dpr,0,0);ctx.clearRect(0,0,state.width,state.height);ctx.imageSmoothingEnabled=false;
     for (const g of groups) { if (!g.titleEn) continue; const x=state.x+g.x*state.scale,y=state.y+(g.y+36)*state.scale; if(x < state.width && x+g.cols*g.cellW*state.scale > 0 && y > -80 && y < state.height+80){ctx.fillStyle='#59483a';ctx.font=`700 ${Math.max(28,36*state.scale)}px "DejaVu Sans"`;ctx.fillText(g.titleEn,x,y);} }
     let animating=cameraMoving || state.targetScale!==state.scale;
