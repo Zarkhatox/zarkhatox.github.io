@@ -36,7 +36,7 @@
     const byKey = Object.fromEntries(groups.map(g => [g.key,g]));
     const trinkets=byKey.trinkets, items=byKey.items, active=byKey.active, pickups=byKey.pickups, stats=byKey.stats, chars=byKey.characters;
     Object.assign(trinkets,{x:0,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.trinketSources.length+1)/trinkets.cols)*36}); Object.assign(items,{x:trinkets.cols*trinkets.cellW+62,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.pools.length+1)/items.cols)*36});
-    Object.assign(active,{x:items.x+items.cols*items.cellW+62,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.pools.length+1)/active.cols)*36});
+    Object.assign(active,{x:items.x+items.cols*items.cellW+62,y:0,gridTop:52});
     Object.assign(pickups,{x:0,y:trinkets.gridTop+Math.ceil(trinkets.entries.length/trinkets.cols)*trinkets.cellH+48});
     Object.assign(stats,{x:active.x+active.cols*active.cellW+62,y:0,gridTop:52});
     Object.assign(chars,{x:stats.x,y:0,gridTop:stats.gridTop+Math.ceil(stats.entries.length/stats.cols)*stats.cellH+12});
