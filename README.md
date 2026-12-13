@@ -11,3 +11,5 @@ Sous Windows, lancez `Lancer Wikisaac Web.cmd` (Node.js est nécessaire). Le sit
 Pour utiliser un terminal : `node serve_web.js`, puis ouvrez http://127.0.0.1:8765/ ; `Ctrl+C` arrête le serveur.
 
 Pour l’hébergement statique, publiez `index.html`, `credits.html`, `app.js`, `scene.js`, `styles.css` et les dossiers `assets/`, `data/` et `fonts/`. Les données sont régénérées depuis le projet voisin `TBOI_wikiView` ; consultez son README pour les instructions.
+
+Le site est également publié à la racine `https://zarkhatox.github.io/` depuis le dépôt `zarkhatox.github.io`. Pour mettre à jour les deux adresses, envoyez la branche `main` vers les deux dépôts : `git push origin main` puis `git push root-pages main`. Le fichier `ads.txt` doit rester à la racine du site.
