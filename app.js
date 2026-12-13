@@ -59,7 +59,7 @@
     for (const r of rows(refs)) { if (r.length<7) continue; add(r[1]==='pickup'?'pickups':'stats',r[0],r[3],`data/reference_icons/${r[0]}.png`,{frName:r[4],descriptions:[r[0],r[5],r[5],r[6],r[6],r[4]],url:refUrls.get(Number(r[0]))}); }
     for (const r of rows(characters)) add('characters',r[0],r[1],`data/character_icons/${r[0]}.png`,{url:charUrls.get(Number(r[0])),companion:[20015,20032].includes(Number(r[0]))?`data/character_companions/${r[0]}.png`:null});
     for (const group of groups) group.entries=state.entries.filter(e=>e.group===group.key);
-    layout(); applySearch(); buildNav(); buildPools(); buildTrinketSources(); resize(); goTo('trinkets'); updateStatus(); invalidate();
+    layout(); applySearch(); buildNav(); buildPools(); buildTrinketSources(); resize(); resetCamera(true); updateStatus(); invalidate();
   }
   function imageFor(path) {
     if (!path) return null;
@@ -83,9 +83,10 @@
   }
   // Le masque est créé à l'échelle logique : un pixel de contour correspond
   // ainsi à un pixel de sprite, y compris pour les objets stockés en 64 × 64.
-  function outlineFor(entry, img) {
-    if (entry.outline) return entry.outline;
-    const divisor=entry.group==='items'||entry.group==='active'?img.naturalWidth/32:1;
+  function outlineFor(entry, img, companion=false) {
+    const key=companion?'companionOutline':'outline';
+    if (entry[key]) return entry[key];
+    const divisor=!companion && (entry.group==='items'||entry.group==='active')?img.naturalWidth/32:1;
     const width=img.naturalWidth/divisor, height=img.naturalHeight/divisor;
     const mask=document.createElement('canvas'); mask.width=width; mask.height=height;
     const m=mask.getContext('2d'); m.imageSmoothingEnabled=false;
@@ -94,7 +95,7 @@
     const outline=document.createElement('canvas'); outline.width=width+2; outline.height=height+2;
     const c=outline.getContext('2d');
     for (const [x,y] of [[0,1],[2,1],[1,0],[1,2]]) c.drawImage(mask,x,y);
-    entry.outline=outline;
+    entry[key]=outline;
     return outline;
   }
   function buildNav() {
@@ -207,6 +208,18 @@
     alignFixedSprites(); invalidate();
   }
   function viewportCenter() { const panel = !detail.hidden && innerWidth > 600 ? Math.min(410,innerWidth*.38) : 0; return {x:(state.width-panel)/2,y:state.height/2}; }
+  function resetCamera(immediate=false) {
+    const center=WikiScene.sceneCenter(groups); if(!center)return;
+    state.zoomLevel=1; state.targetScale=WikiScene.pixelScale(1,state.dpr);
+    const c={x:state.width/2,y:state.height/2}; state.anchorX=c.x; state.anchorY=c.y;
+    $('zoom-label').textContent='1×';
+    if(immediate) state.scale=state.targetScale;
+    state.navigationDuringZoom=state.scale!==state.targetScale?{all:true,...center}:null;
+    const target=WikiScene.centerTarget(state,center.x,center.y,c);
+    state.targetX=target.x; state.targetY=target.y;
+    if(immediate) { state.x=target.x; state.y=target.y; }
+    invalidate();
+  }
   function goTo(key) {
     const g=groups.find(g=>g.key===key); if (!g || !g.entries) return;
     state.active=key;
@@ -265,12 +278,20 @@
     ctx.globalAlpha=.18+.82*entry.searchVisibility;
     const sprite=spriteFor(entry,img);
     ctx.drawImage(sprite,x,y,sprite.width*sizeScale,sprite.height*sizeScale);
-    if ((isHovered||isSelected) && matches(entry)) {
+    const highlighted=(isHovered||isSelected) && matches(entry);
+    if (highlighted) {
       const outline=outlineFor(entry,img);
       ctx.drawImage(outline,x-sizeScale,y-sizeScale,outline.width*sizeScale,outline.height*sizeScale);
       ctx.drawImage(img,x,y,w,h);
     }
-    if(companion) ctx.drawImage(companion,snap(x+w+gap),snap(sy-companion.naturalHeight*sizeScale/2),companionWidth,companion.naturalHeight*sizeScale);
+    if(companion) {
+      const companionX=snap(x+w+gap), companionY=snap(sy-companion.naturalHeight*sizeScale/2);
+      if(highlighted) {
+        const outline=outlineFor(entry,companion,true);
+        ctx.drawImage(outline,companionX-sizeScale,companionY-sizeScale,outline.width*sizeScale,outline.height*sizeScale);
+      }
+      ctx.drawImage(companion,companionX,companionY,companionWidth,companion.naturalHeight*sizeScale);
+    }
     ctx.globalAlpha=1;
     return entry.anim!==desired;
   }
@@ -365,7 +386,7 @@
   canvas.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault();});
   canvas.addEventListener('wheel',e=>{e.preventDefault();const p=position(e);zoom(e.deltaY<0?1:-1,p.x,p.y);},{passive:false});
   for (const filter of document.querySelectorAll('.scene-filter-buttons')) filter.addEventListener('wheel',e=>{e.preventDefault();const p=position(e);zoom(e.deltaY<0?1:-1,p.x,p.y);},{passive:false});
-  $('zoom-in').onclick=()=>{const c=viewportCenter();zoom(1,c.x,c.y);};$('zoom-out').onclick=()=>{const c=viewportCenter();zoom(-1,c.x,c.y);};$('home').onclick=()=>{const center=WikiScene.sceneCenter(groups);if(!center)return;state.zoomLevel=1;state.targetScale=WikiScene.pixelScale(1,state.dpr);const c={x:state.width/2,y:state.height/2};state.anchorX=c.x;state.anchorY=c.y;$('zoom-label').textContent='1×';state.navigationDuringZoom=state.scale!==state.targetScale?{all:true,...center}:null;const target=WikiScene.centerTarget(state,center.x,center.y,c);state.targetX=target.x;state.targetY=target.y;invalidate();};
+  $('zoom-in').onclick=()=>{const c=viewportCenter();zoom(1,c.x,c.y);};$('zoom-out').onclick=()=>{const c=viewportCenter();zoom(-1,c.x,c.y);};$('home').onclick=()=>resetCamera();
   search.addEventListener('input',()=>{state.query=normalize(search.value.trim());const found=applySearch();if(state.hovered&&!matches(state.hovered))setHover(null);updateStatus();if(state.query&&found){state.active=found.group==='stats'?'characters':found.group;centerEntry(found);buildNav();}invalidate();});
   $('settings-button').onclick=()=>{$('language').value=state.lang;$('version').value=state.version;$('settings').showModal();};
   $('language').onchange=e=>{state.lang=e.target.value;document.documentElement.lang=state.lang;save();buildNav();buildPools();buildTrinketSources();updateStatus();showDetail(state.displayed,true);invalidate();};
