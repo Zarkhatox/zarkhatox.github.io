@@ -1,0 +1,658 @@
+[
+  {
+    "id": 40001,
+    "name": "Guppy",
+    "slug": "guppy",
+    "image": "guppy.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Flight; tears that hit enemies have a 66% chance to spawn a Blue Fly.",
+            "fr": "Vol ; les larmes qui touchent un ennemi ont 66 % de chances de créer une mouche bleue.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Guppy’s Head, Guppy’s Paw, Dead Cat, Guppy’s Collar, Guppy’s Hairball, Guppy’s Tail, Guppy’s Eye, Kid’s Drawing (trinket).",
+            "fr": "Guppy’s Head, Guppy’s Paw, Dead Cat, Guppy’s Collar, Guppy’s Hairball, Guppy’s Tail, Guppy’s Eye, Kid’s Drawing (trinket).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40002,
+    "name": "Beelzebub",
+    "slug": "beelzebub",
+    "image": "beelzebub.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Flight; enemy flies become friendly, with small flies turning into Blue Flies.",
+            "fr": "Vol ; les mouches ennemies deviennent alliées, les petites se transformant en mouches bleues.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Jar of Flies, Plum Flute, ???’s Only Friend, BBF, Best Bud, Big Fan, Distant Admiration, Forever Alone, Halo of Flies, Hive Mind, Skatole, Smart Fly, The Mulligan, Friend Zone, Lost Fly, Obsessed Fan, Papa Fly, Angry Fly, Bot Fly, Fruity Plum, Parasitoid, Psy Fly, The Swarm, YO LISTEN!",
+            "fr": "Jar of Flies, Plum Flute, ???’s Only Friend, BBF, Best Bud, Big Fan, Distant Admiration, Forever Alone, Halo of Flies, Hive Mind, Skatole, Smart Fly, The Mulligan, Friend Zone, Lost Fly, Obsessed Fan, Papa Fly, Angry Fly, Bot Fly, Fruity Plum, Parasitoid, Psy Fly, The Swarm, YO LISTEN!",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40003,
+    "name": "Fun Guy",
+    "slug": "fun-guy",
+    "image": "fun-guy.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Grants one Red Heart container.",
+            "fr": "Donne un réceptacle de cœur rouge.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Mega Mush, Wavy Cap, 1up!, Blue Cap, Magic Mushroom, Mini Mush, Odd Mushroom (Large), Odd Mushroom (Thin), God’s Flesh, Mucormycosis.",
+            "fr": "Mega Mush, Wavy Cap, 1up!, Blue Cap, Magic Mushroom, Mini Mush, Odd Mushroom (Large), Odd Mushroom (Thin), God’s Flesh, Mucormycosis.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40004,
+    "name": "Seraphim",
+    "slug": "seraphim",
+    "image": "seraphim.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Flight and three Soul Hearts.",
+            "fr": "Vol et trois cœurs d’âme.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "The Bible, Dead Dove, Holy Grail, Holy Mantle, Mitre, Rosary, The Halo, Celtic Cross, Divine Intervention, Godhead, Holy Light, Immaculate Heart, Revelation, Sacred Heart, Sacred Orb, Salvation, Scapular, Seraphim (Repentance+).",
+            "fr": "The Bible, Dead Dove, Holy Grail, Holy Mantle, Mitre, Rosary, The Halo, Celtic Cross, Divine Intervention, Godhead, Holy Light, Immaculate Heart, Revelation, Sacred Heart, Sacred Orb, Salvation, Scapular, Seraphim (Repentance+).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40005,
+    "name": "Bob",
+    "slug": "bob",
+    "image": "bob.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Leaves poisonous creep and grants poison immunity.",
+            "fr": "Laisse une traînée toxique et protège contre le poison.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Bob’s Rotten Head, Bob’s Brain, Bob’s Curse, Ipecac, Bob’s Bladder (trinket ; Repentance+).",
+            "fr": "Bob’s Rotten Head, Bob’s Brain, Bob’s Curse, Ipecac, Bob’s Bladder (trinket ; Repentance+).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40006,
+    "name": "Spun",
+    "slug": "spun",
+    "image": "spun.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Grants +2 damage and +0.15 speed, and drops a random pill.",
+            "fr": "Donne +2 dégâts et +0,15 vitesse, et fait apparaître une pilule aléatoire.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Experimental Treatment, Growth Hormones, Roid Rage, Speed Ball, Synthoil, The Virus, Adrenaline, Euthanasia.",
+            "fr": "Experimental Treatment, Growth Hormones, Roid Rage, Speed Ball, Synthoil, The Virus, Adrenaline, Euthanasia.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40007,
+    "name": "Yes Mother?",
+    "slug": "yes-mother",
+    "image": "yes-mother.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "A knife follows behind Isaac and damages enemies; it has Mom’s Knife synergies.",
+            "fr": "Un couteau suit Isaac, blesse les ennemis et bénéficie des synergies de Mom’s Knife.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Mom’s Bottle of Pills, Mom’s Bra, Mom’s Pad, Mom’s Shovel, Mom’s Box, Mom’s Bracelet, Mom’s Coin Purse, Mom’s Contacts, Mom’s Eye, Mom’s Eyeshadow, Mom’s Heels, Mom’s Key, Mom’s Knife, Mom’s Lipstick, Mom’s Perfume, Mom’s Purse, Mom’s Underwear, Mom’s Wig, Mom’s Pearls, Mom’s Razor, Mom’s Ring.",
+            "fr": "Mom’s Bottle of Pills, Mom’s Bra, Mom’s Pad, Mom’s Shovel, Mom’s Box, Mom’s Bracelet, Mom’s Coin Purse, Mom’s Contacts, Mom’s Eye, Mom’s Eyeshadow, Mom’s Heels, Mom’s Key, Mom’s Knife, Mom’s Lipstick, Mom’s Perfume, Mom’s Purse, Mom’s Underwear, Mom’s Wig, Mom’s Pearls, Mom’s Razor, Mom’s Ring.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40008,
+    "name": "Conjoined",
+    "slug": "conjoined",
+    "image": "conjoined.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Adds two diagonal shots alongside the normal attack; -0.3 damage and -0.3 tears.",
+            "fr": "Ajoute deux tirs en diagonale au tir normal ; -0,3 dégâts et -0,3 cadence de tir.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Brother Bobby, Harlequin Baby, Headless Baby, Little Steven, Mongo Baby, Rotten Baby, Sister Maggy, Abel, Acid Baby, Boiled Baby, Buddy in a Box, Cube Baby, Demon Baby, Dry Baby, Farting Baby, Freezer Baby, Ghost Baby, Guardian Angel, Incubus, King Baby, Lil Abaddon, Lil Brimstone, Lil Loki, Multidimensional Baby, Quints, Rainbow Baby, Robo-Baby, Robo-Baby 2.0, Seraphim, Sworn Protector, Twisted Pair, Lil Delirium (Repentance+).",
+            "fr": "Brother Bobby, Harlequin Baby, Headless Baby, Little Steven, Mongo Baby, Rotten Baby, Sister Maggy, Abel, Acid Baby, Boiled Baby, Buddy in a Box, Cube Baby, Demon Baby, Dry Baby, Farting Baby, Freezer Baby, Ghost Baby, Guardian Angel, Incubus, King Baby, Lil Abaddon, Lil Brimstone, Lil Loki, Multidimensional Baby, Quints, Rainbow Baby, Robo-Baby, Robo-Baby 2.0, Seraphim, Sworn Protector, Twisted Pair, Lil Delirium (Repentance+).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40009,
+    "name": "Leviathan",
+    "slug": "leviathan",
+    "image": "leviathan.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Flight and two Black Hearts.",
+            "fr": "Vol et deux cœurs noirs.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "The Nail, Sulfur, Abaddon, Brimstone, Pentagram, Spirit of the Night, The Mark, The Pact, Maw of the Void, Eye of the Occult, Lord of the Pit.",
+            "fr": "The Nail, Sulfur, Abaddon, Brimstone, Pentagram, Spirit of the Night, The Mark, The Pact, Maw of the Void, Eye of the Occult, Lord of the Pit.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40010,
+    "name": "Oh Crap",
+    "slug": "oh-crap",
+    "image": "oh-crap.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Destroying a poop restores half a Red Heart.",
+            "fr": "Détruire une crotte soigne un demi-cœur rouge.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Flush!, The Poop, Brown Nugget, E. Coli, Butt Bombs, Dirty Mind, Hallowed Ground, Montezuma’s Revenge, No. 2, Skatole.",
+            "fr": "Flush!, The Poop, Brown Nugget, E. Coli, Butt Bombs, Dirty Mind, Hallowed Ground, Montezuma’s Revenge, No. 2, Skatole.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40011,
+    "name": "Super Bum",
+    "slug": "super-bum",
+    "image": "super-bum.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "The three beggars merge into Super Bum, who collects coins, keys and Red Hearts and gives double rewards.",
+            "fr": "Les trois mendiants fusionnent en Super Bum : il ramasse les pièces, clés et cœurs rouges et donne deux fois plus de récompenses.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect all three familiars.",
+            "fr": "Récupérez les trois familiers.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Bum Friend, Dark Bum, Key Bum.",
+            "fr": "Bum Friend, Dark Bum, Key Bum.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40012,
+    "name": "Bookworm",
+    "slug": "bookworm",
+    "image": "bookworm.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "About a 25% chance to fire an extra tear.",
+            "fr": "Environ 25 % de chances de tirer une larme supplémentaire.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Anarchist Cookbook, Book of Revelations, Book of Secrets, Book of Shadows, How to Jump, Monster Manual, Satanic Bible, Telepathy for Dummies, The Bible, The Book of Belial, The Book of Sin, The Necronomicon, Book of the Dead, Lemegeton, Book of Virtues.",
+            "fr": "Anarchist Cookbook, Book of Revelations, Book of Secrets, Book of Shadows, How to Jump, Monster Manual, Satanic Bible, Telepathy for Dummies, The Bible, The Book of Belial, The Book of Sin, The Necronomicon, Book of the Dead, Lemegeton, Book of Virtues.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40013,
+    "name": "Adult",
+    "slug": "adult",
+    "image": "adult.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Grants one Red Heart container.",
+            "fr": "Donne un réceptacle de cœur rouge.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Take three Puberty pills.",
+            "fr": "Prenez trois pilules Puberty.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Puberty (pill / pilule).",
+            "fr": "Puberty (pill / pilule).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40014,
+    "name": "Spider Baby",
+    "slug": "spider-baby",
+    "image": "spider-baby.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Spawns a spider familiar that inflicts random status effects on contact.",
+            "fr": "Invoque une araignée familière qui inflige des altérations d’état aléatoires au contact.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect three qualifying items; duplicate copies count in Repentance.",
+            "fr": "Récupérez trois objets admissibles ; les doublons comptent dans Repentance.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Box of Spiders, Spider Butt, Mutant Spider, Spider Bite, Spiderbaby, Spider Mod, Bursting Sack, Daddy Longlegs, Hive Mind, Infestation 2, Juicy Sack, Keeper’s Kin, Parasitoid, Sissy Longlegs, Sticky Bombs, The Intruder.",
+            "fr": "Box of Spiders, Spider Butt, Mutant Spider, Spider Bite, Spiderbaby, Spider Mod, Bursting Sack, Daddy Longlegs, Hive Mind, Infestation 2, Juicy Sack, Keeper’s Kin, Parasitoid, Sissy Longlegs, Sticky Bombs, The Intruder.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40015,
+    "name": "Stompy",
+    "slug": "stompy",
+    "image": "stompy.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Break obstacles by walking over them; taking damage can create rock waves.",
+            "fr": "Détruit les obstacles en marchant dessus ; subir des dégâts peut créer des vagues de pierres.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Gain three size increases from the listed items or pills.",
+            "fr": "Obtenez trois augmentations de taille avec les objets ou pilules indiqués.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "Leo, Magic Mushroom, One Makes You Larger (pill / pilule).",
+            "fr": "Leo, Magic Mushroom, One Makes You Larger (pill / pilule).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 40016,
+    "name": "Necromancer",
+    "slug": "necromancer",
+    "image": "necromancer.png",
+    "sections": [
+      {
+        "title": "Effect",
+        "lines": [
+          {
+            "en": "Repentance+ only: The Necronomicon gains ten uses without recharge each floor, then returns to normal for the rest of that floor.",
+            "fr": "Repentance+ uniquement : The Necronomicon gagne dix utilisations sans recharge par étage, puis retrouve son fonctionnement normal jusqu’à l’étage suivant.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "lines": [
+          {
+            "en": "Collect all three listed items and trinket; duplicates do not replace a missing piece.",
+            "fr": "Récupérez les trois éléments indiqués ; les doublons ne remplacent pas une pièce manquante.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      },
+      {
+        "title": "Items",
+        "lines": [
+          {
+            "en": "The Necronomicon, Missing Page 2, A Missing Page (trinket).",
+            "fr": "The Necronomicon, Missing Page 2, A Missing Page (trinket).",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -4,7 +4,8 @@
   else root.WikiScene = factory();
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
-  // Un pixel du sprite occupe toujours un nombre entier de pixels physiques.
+  // Les niveaux entiers utilisent un nombre entier de pixels physiques ;
+  // le niveau 0.5 affiche les sprites à la moitié de cette taille.
   function pixelScale(level, dpr) {
     return level * Math.max(1, Math.round(dpr)) / dpr;
   }
@@ -12,7 +13,9 @@
     return 0.5 + 0.5 * visibility;
   }
   function zoomTargetLevel(current, delta) {
-    return Math.max(1, Math.min(2, current + delta));
+    const levels = [0.5, 1, 2];
+    const index = levels.indexOf(current);
+    return levels[Math.max(0, Math.min(levels.length - 1, index + Math.sign(delta)))];
   }
   function zoomAt(scene, scale) {
     const ratio = scale / scene.scale;

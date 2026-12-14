@@ -55,9 +55,9 @@ body.web-app{display:flex;flex-direction:column}
 
 /* Les filtres des pools partagent la disposition et les interactions des sources. */
 .scene-filter-buttons{position:absolute;left:0;top:0;z-index:1;display:grid;gap:2px;width:max-content;transform-origin:top left;pointer-events:none}
-#item-pool-buttons{grid-template-columns:repeat(23,34px)}
+#item-pool-buttons{grid-template-columns:repeat(30,34px)}
 .pool-scene-buttons button{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #cbb99c;border-radius:4px;background:#f4ead7;pointer-events:auto}
-.feedback-button{white-space:nowrap;border:1px solid #dac9ac;background:#eadcc4;border-radius:5px;padding:0 10px;font-size:12px;font-weight:650}.feedback-button:hover{background:#e2d0b1}
+.feedback-button{display:flex;align-items:center;white-space:nowrap;border:1px solid #dac9ac;background:#eadcc4;border-radius:5px;padding:0 10px;color:inherit;text-decoration:none;font-size:12px;font-weight:650}.feedback-button:hover{background:#e2d0b1}
 @media(max-width:600px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.feedback-button{min-height:37px}}
 .web-app{display:flex;flex-direction:column}.web-app .topbar{flex:none}.web-app main{height:auto;flex:1;min-height:0}
 .pool-scene-buttons button:hover,.pool-scene-buttons button:focus-visible{border-color:#944b3f;background:#eadbc2}
@@ -79,7 +79,7 @@ body.web-app{display:flex;flex-direction:column}
 .search-clear[hidden]{display:none}
 
 /* La largeur de la fiche dépend de la place laissée à la grille. */
-.detail{container-type:inline-size}
+.detail{container-type:inline-size;width:min(540px,48%)}
 .detail-top>div:last-child{min-width:0;overflow-wrap:anywhere}
 .detail-sprite.mark-pair{width:108px;height:68px;display:flex;align-items:center;justify-content:space-evenly}
 .mark-pair span{display:grid;justify-items:center;gap:4px;min-width:44px;font-size:10px;font-weight:700}
@@ -109,6 +109,7 @@ body.web-app{display:flex;flex-direction:column}
   .mark-rewards img{grid-row:span 2}
   .mark-rewards strong{text-align:left}
 }
+@media(max-width:600px){.detail{width:auto}}
 @media(min-width:1211px) and (max-width:1320px){
   .topbar{gap:10px;padding-inline:14px}
   nav button{padding-inline:6px}
@@ -130,7 +131,8 @@ body.web-app{display:flex;flex-direction:column}
 .road-view{position:absolute;inset:0;overflow:hidden;background:#d8c9aa;text-align:center}
 .road-scroll{width:100%;height:100%;overflow:auto;overscroll-behavior:contain}
 .road-credit{position:absolute;top:12px;left:12px;padding:7px 10px;border:1px solid #c9b797;border-radius:5px;background:#f4ead4eF;color:#40332c;font-size:12px;font-weight:700;pointer-events:none}
-.road-view img{display:block;width:max(720px, min(100%, 1440px));height:auto;margin:0 auto}
+.road-guide{width:max(720px, min(100%, 1440px));margin:0 auto}
+.road-guide img{display:block;width:100%;height:auto}
 /* La hauteur disponible suit celle de l’en-tête, même quand les boutons passent sur plusieurs lignes. */
 body.web-app{display:flex;flex-direction:column}
 body.web-app main{height:auto;flex:1;min-height:0}

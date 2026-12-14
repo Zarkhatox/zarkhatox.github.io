@@ -7,17 +7,20 @@
   const marks = { key:'completionMarks', en:'Completion Marks', titleEn:'Completion Marks', cols:3, cellW:120, cellH:78 };
   const groups = [
     { key:'trinkets', fr:'Trinkets', en:'Trinkets', titleFr:'Trinkets', titleEn:'Trinkets', cols:13, cellW:36, cellH:36 },
-    { key:'items', fr:'Objets', en:'Items', titleFr:'Objets passifs', titleEn:'Passive items', cols:23, cellW:36, cellH:36 },
-    { key:'active', fr:'Actifs', en:'Active', titleFr:'Objets actifs', titleEn:'Active items', cols:14, cellW:36, cellH:36 },
-    { key:'pickups', fr:'Butin', en:'Pickups', titleFr:'Ramassables', titleEn:'Pickups', cols:5, cellW:36, cellH:36 },
-    { key:'chests', parent:'pickups', fr:'Coffres', en:'Chests', titleFr:'Coffres', titleEn:'Chests', hiddenNav:true, cols:3, cellW:56, cellH:50 },
+    { key:'items', fr:'Objets', en:'Items', titleFr:'Objets passifs', titleEn:'Passive items', cols:30, cellW:36, cellH:36 },
+    { key:'active', fr:'Actifs', en:'Active', titleFr:'Objets actifs', titleEn:'Active items', cols:30, cellW:36, cellH:36 },
     { key:'stats', en:'Attributes', hiddenNav:true, cols:7, cellW:36, cellH:36 },
     { key:'characters', fr:'Personnages et attributs', en:'Characters & Attributes', titleEn:'Characters & Attributes', cols:6, cellW:76, cellH:64 },
+    { key:'pickups', fr:'Butin', en:'Pickups', titleFr:'Ramassables', titleEn:'Pickups', cols:5, cellW:36, cellH:36 },
+    { key:'chests', parent:'pickups', fr:'Coffres', en:'Chests', titleFr:'Coffres', titleEn:'Chests', hiddenNav:true, cols:3, cellW:56, cellH:50 },
+    { key:'rooms', en:'Rooms', titleEn:'Rooms', cols:6, cellW:76, cellH:76 },
+    { key:'transformations', en:'Transformations', titleEn:'Transformations', cols:6, cellW:76, cellH:76 },
     marks
   ];
   const titles = {'Effect':'Effet','Effects':'Effets','Notes':'Notes','Interactions':'Interactions','Synergies':'Synergies','Unlock method':'Déblocage','Overview':'Présentation','Starting health':'Santé de départ','Stats':'Statistiques','Starting items':'Équipement de départ','Strategy':'Stratégie','General Strategies':'Stratégies','Item Interactions':'Interactions avec les objets','Item interactions':'Interactions avec les objets','Unlockable Items':'Objets à débloquer','Unlockable Achievements':'Succès à débloquer','Unlockable achievements':'Succès à débloquer','Unlockable Starting Items':'Objets de départ à débloquer','Trivia':'Anecdotes','Gallery':'Galerie','Favored Items':'Objets favorables','Favored items':'Objets favorables','Disfavored Items':'Objets défavorables','Unfavored items':'Objets défavorables','Good Items':'Objets utiles','Good items':'Objets utiles','Helpful Items':'Objets utiles','Helpful items':'Objets utiles','Bad Items':'Objets déconseillés','Bad items':'Objets déconseillés','Favorable items':'Objets favorables','Unfavorable items':'Objets défavorables','Unfavorable Items':'Objets défavorables','Neutral Items':'Objets neutres','Ineffective Items':'Objets sans effet','Situational Items':'Objets situationnels','Situational items':'Objets situationnels','Unlocking The Lost since Afterbirth':'Débloquer The Lost depuis Afterbirth','Unlocking The Lost in Rebirth':'Débloquer The Lost dans Rebirth','Notes on unlocking The Lost':'Notes sur le déblocage de The Lost','File Manipulation':'Modification des fichiers','Helpful Seeds For Rebirth':'Seeds utiles pour Rebirth','Shops':'Boutiques','Unlocking The Forgotten':'Débloquer The Forgotten','Poop Varieties':'Types de crottes','Throwable':'Peuvent être lancées','Non-Throwable':'Ne peuvent pas être lancées','Blood Clots':'Caillots de sang','Positive':'Avantages','Negative':'Inconvénients','Items':'Objets','Item Exclusion':"Exclusion d'objets",'Excluded Items':'Objets exclus','Offensive items':'Objets offensifs','Item quality':'Qualité des objets','Activated Collectibles':'Objets activables','Passive Collectibles':'Objets passifs'};
   titles.Interaction = 'Interaction';
-  const state = { lang:'fr', version:'plus', scale:1, targetScale:1, zoomLevel:1, x:0, y:0, targetX:0, targetY:0, anchorX:0, anchorY:0, selected:null, hovered:null, displayed:null, active:'trinkets', query:'', pool:null, pools:[], trinketSource:null, trinketSources:[], matchingCount:0, searchAnimating:[], dragging:false, pointer:null, entries:[], images:new Map(), details:null, width:0, height:0, dpr:1, last:0, frameId:null };
+  titles.Requirements = 'Conditions';
+  const state = { lang:/^fr(?:-|$)/i.test(navigator.language || '')?'fr':'en', version:'plus', scale:1, targetScale:1, zoomLevel:1, x:0, y:0, targetX:0, targetY:0, anchorX:0, anchorY:0, selected:null, hovered:null, displayed:null, active:'trinkets', query:'', pool:null, pools:[], trinketSource:null, trinketSources:[], matchingCount:0, searchAnimating:[], dragging:false, pointer:null, entries:[], images:new Map(), details:null, width:0, height:0, dpr:1, last:0, frameId:null };
   try { const saved = JSON.parse(localStorage.getItem('wikisaac-web-settings') || '{}'); if (['fr','en'].includes(saved.lang)) state.lang=saved.lang; if (['rep','plus','all'].includes(saved.version)) state.version=saved.version; } catch (_) {}
   const tr = (fr,en) => state.lang === 'fr' ? fr : en;
   const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/gi,'oe').toLowerCase();
@@ -38,13 +41,17 @@
   function layout() {
     const byKey = Object.fromEntries(groups.map(g => [g.key,g]));
     const trinkets=byKey.trinkets, items=byKey.items, active=byKey.active, pickups=byKey.pickups, chests=byKey.chests, stats=byKey.stats, chars=byKey.characters;
-    Object.assign(trinkets,{x:0,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.trinketSources.length+1)/trinkets.cols)*36}); Object.assign(items,{x:trinkets.cols*trinkets.cellW+62,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.pools.length+1)/items.cols)*36});
-    Object.assign(active,{x:items.x+items.cols*items.cellW+62,y:0,gridTop:52});
-    Object.assign(pickups,{x:0,y:trinkets.gridTop+Math.ceil(trinkets.entries.length/trinkets.cols)*trinkets.cellH+48});
-    Object.assign(chests,{x:pickups.x+pickups.cols*pickups.cellW+62,y:pickups.y});
-    Object.assign(stats,{x:active.x+active.cols*active.cellW+62,y:0,gridTop:52});
-    Object.assign(chars,{x:stats.x,y:0,gridTop:stats.gridTop+Math.ceil(stats.entries.length/stats.cols)*stats.cellH+12});
-    Object.assign(marks,{x:chars.x,y:chars.y+chars.gridTop+Math.ceil(chars.entries.length/chars.cols)*chars.cellH+48,gridTop:52});
+    Object.assign(items,{x:0,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.pools.length+1)/items.cols)*36}); Object.assign(trinkets,{x:items.cols*items.cellW+32,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.trinketSources.length+1)/trinkets.cols)*36});
+    Object.assign(active,{x:items.x,y:items.y+items.gridTop+Math.ceil(items.entries.length/items.cols)*items.cellH+24,gridTop:52});
+    Object.assign(stats,{x:trinkets.x+trinkets.cols*trinkets.cellW+32,y:0,gridTop:52});
+    Object.assign(chars,{x:stats.x,y:stats.y,gridTop:stats.gridTop+Math.ceil(stats.entries.length/stats.cols)*stats.cellH+12});
+    Object.assign(pickups,{x:trinkets.x,y:trinkets.gridTop+Math.ceil(trinkets.entries.length/trinkets.cols)*trinkets.cellH+24});
+    Object.assign(chests,{x:pickups.x+pickups.cols*pickups.cellW+32,y:pickups.y});
+    const transformations=byKey.transformations, rooms=byKey.rooms;
+    const bottom=g=>g.y+(g.gridTop ?? 42)+Math.ceil(g.entries.length/g.cols)*g.cellH;
+    Object.assign(rooms,{x:trinkets.x,y:Math.max(bottom(pickups),bottom(chests))+24,gridTop:52});
+    Object.assign(transformations,{x:chars.x,y:bottom(chars)+24,gridTop:52});
+    Object.assign(marks,{x:chars.x,y:bottom(transformations)+24,gridTop:52});
     for (const g of groups) g.entries.forEach((entry,i) => { entry.x=g.x+(i%g.cols)*g.cellW+g.cellW/2; entry.y=g.y+(g.gridTop ?? 42)+Math.floor(i/g.cols)*g.cellH+g.cellH/2; });
   }
   function markIcon(key, hard=false, tainted=false) {
@@ -52,29 +59,36 @@
     return `data/completion_marks/${prefix}Completion_${key}${hard?'_Hard':''}.png`;
   }
   async function load() {
-    const files=['trinkets.tsv','items.tsv','item_descriptions.tsv','active_items.tsv','reference.tsv','characters.tsv','character_sources.tsv','reference_sources.tsv','details.json','item_pools.json','active_item_pools.json','trinket_obtainment.json','completion_marks.json'];
+    const files=['trinkets.tsv','items.tsv','item_descriptions.tsv','active_items.tsv','reference.tsv','characters.tsv','details.json','item_pools.json','active_item_pools.json','trinket_obtainment.json','completion_marks.json','rooms.json','transformations.json','item_color_order.json','active_color_order.json','trinket_color_order.json'];
     const all=await Promise.all(files.map(read));
-    const [tsv,items,descs,active,refs,characters,charSources,refSources,details,pools,activePools,trinketSources,completion]=all;
+    const [tsv,items,descs,active,refs,characters,details,pools,activePools,trinketSources,completion,rooms,transformations,itemColorOrder,activeColorOrder,trinketColorOrder]=all;
     state.details=JSON.parse(details);
-    const {sources,marks:objectives,rewards}=JSON.parse(completion);
-    marks.sources=sources;
+    const {marks:objectives,rewards}=JSON.parse(completion);
     const activePoolData=JSON.parse(activePools).pools;
     state.pools=JSON.parse(pools).pools.map(pool=>({...pool,ids:new Set([...pool.items,...activePoolData[pool.id]])}));
     state.trinketSources=JSON.parse(trinketSources).sources.map(source=>({...source,ids:new Set(source.items)}));
     const descMap=new Map(rows(descs).map(r=>[Number(r[0]),r]));
     const activeIds=new Set(rows(active).map(r=>Number(r[0])));
-    const charUrls=new Map(rows(charSources).map(r=>[Number(r[0]),r[2]]));
-    const refUrls=new Map(rows(refSources).map(r=>[Number(r[0]),r[2] || r[1]]));
-    for (const r of rows(tsv).slice(1)) { if (r.length<6) continue; const d=state.details.trinkets[r[0]] || {}; add('trinkets',r[0],r[1],`data/icons/${r[0]}.png`,{frName:d.nameFr || '',url:r[4],quote:r[2]}); }
+    for (const r of rows(tsv).slice(1)) { if (r.length<6) continue; const d=state.details.trinkets[r[0]] || {}; add('trinkets',r[0],r[1],`data/icons/${r[0]}.png`,{frName:d.nameFr || '',quote:r[2]}); }
     for (const r of rows(items)) { const d=descMap.get(Number(r[0])) || []; add(activeIds.has(Number(r[0]))?'active':'items',r[0],r[1],`data/items/collectibles_${r[0].padStart(3,'0')}.png`,{frName:d[5]||'',descriptions:d}); }
-    for (const r of rows(refs)) { if (r.length<7) continue; add(r[1]==='pickup'?(r[2]==='chest'?'chests':'pickups'):'stats',r[0],r[3],`data/reference_icons/${r[0]}.png`,{frName:r[4],descriptions:[r[0],r[5],r[5],r[6],r[6],r[4]],url:refUrls.get(Number(r[0]))}); }
-    for (const r of rows(characters)) add('characters',r[0],r[1],`data/character_icons/${r[0]}.png`,{rewards:rewards[r[0]],tainted:r[1].startsWith('Tainted '),url:charUrls.get(Number(r[0])),companion:[20015,20032].includes(Number(r[0]))?`data/character_companions/${r[0]}.png`:null});
+    for (const r of rows(refs)) { if (r.length<7) continue; add(r[1]==='pickup'?(r[2]==='chest'?'chests':'pickups'):'stats',r[0],r[3],`data/reference_icons/${r[0]}.png`,{frName:r[4],descriptions:[r[0],r[5],r[5],r[6],r[6],r[4]]}); }
+    for (const r of rows(characters)) add('characters',r[0],r[1],`data/character_icons/${r[0]}.png`,{rewards:rewards[r[0]],tainted:r[1].startsWith('Tainted '),companion:[20015,20032].includes(Number(r[0]))?`data/character_companions/${r[0]}.png`:null});
     for (const objective of objectives) {
       const {id,key,name,symbol,aliases=''}=objective;
       const entry=add(marks.key,id,name,markIcon(key),{...objective,hard:markIcon(key,true)});
       entry.searchText+=normalize(` ${symbol.en} ${symbol.fr} ${aliases} Completion Marks Marques de complétion Marque de complétion completionmarks`);
     }
+    for (const room of JSON.parse(rooms)) add('rooms',room.id,room.name,`data/rooms/${room.image}`,{...room,frName:room.frName});
+    for (const transformation of JSON.parse(transformations)) {
+      const entry=add('transformations',transformation.id,transformation.name,`data/transformations/${transformation.image}`,{...transformation});
+      entry.searchText+=normalize(' '+transformation.sections.flatMap(section=>section.lines.map(line=>line.en+' '+line.fr)).join(' '));
+    }
     for (const group of groups) group.entries=state.entries.filter(e=>e.group===group.key);
+    // Keep unlisted new items visible at the end until the color order is regenerated.
+    for (const [key,order] of [['items',itemColorOrder],['active',activeColorOrder],['trinkets',trinketColorOrder]]) {
+      const colorRanks=new Map(JSON.parse(order).map((id,index)=>[id,index]));
+      groups.find(group=>group.key===key).entries.sort((a,b)=>(colorRanks.get(a.id) ?? Infinity)-(colorRanks.get(b.id) ?? Infinity) || a.id-b.id);
+    }
     layout(); applySearch(); buildNav(); buildPools(); buildTrinketSources(); resize(); resetCamera(true); updateStatus(); invalidate();
   }
   function imageFor(path) {
@@ -82,11 +96,17 @@
     if (!state.images.has(path)) { const img=new Image(); state.images.set(path,img); img.onload=invalidate; img.src=path; }
     const img=state.images.get(path); return img.complete && img.naturalWidth ? img : null;
   }
+  function imageDivisor(entry,img) {
+    if (entry.group==='items'||entry.group==='active') return img.naturalWidth/32;
+    if (entry.group==='rooms') return img.naturalWidth<32 ? img.naturalWidth/32 : Math.max(1,img.naturalWidth/64,img.naturalHeight/48);
+    if (entry.group==='transformations') return Math.max(1,img.naturalWidth/48,img.naturalHeight/52);
+    return 1;
+  }
   // Les ombres Canvas sont coûteuses à recalculer pour chaque sprite à chaque
   // déplacement. On les compose une seule fois à la taille native de la grille.
   function spriteFor(entry, img) {
     if (entry.sprite) return entry.sprite;
-    const divisor=entry.group==='items'||entry.group==='active'?img.naturalWidth/32:1;
+    const divisor=imageDivisor(entry,img);
     const width=img.naturalWidth/divisor, height=img.naturalHeight/divisor;
     const sprite=document.createElement('canvas');
     sprite.width=width+2; sprite.height=height+2;
@@ -102,7 +122,7 @@
   function outlineFor(entry, img, companion=false) {
     const key=companion?'companionOutline':'outline';
     if (entry[key]) return entry[key];
-    const divisor=!companion && (entry.group==='items'||entry.group==='active')?img.naturalWidth/32:1;
+    const divisor=companion?1:imageDivisor(entry,img);
     const width=img.naturalWidth/divisor, height=img.naturalHeight/divisor;
     const mask=document.createElement('canvas'); mask.width=width; mask.height=height;
     const m=mask.getContext('2d'); m.imageSmoothingEnabled=false;
@@ -232,7 +252,7 @@
     if(canvas.height!==height) canvas.height=height;
     alignFixedSprites(); invalidate();
   }
-  function viewportCenter() { const panel = !detail.hidden && innerWidth > 600 ? Math.min(410,innerWidth*.38) : 0; return {x:(state.width-panel)/2,y:state.height/2}; }
+  function viewportCenter() { const panel = !detail.hidden && innerWidth > 600 ? detail.getBoundingClientRect().width + 25 : 0; return {x:(state.width-panel)/2,y:state.height/2}; }
   function resetCamera(immediate=false) {
     const center=WikiScene.sceneCenter(groups); if(!center)return;
     state.zoomLevel=1; state.targetScale=WikiScene.pixelScale(1,state.dpr);
@@ -259,9 +279,18 @@
     buildNav(); updateStatus(); invalidate();
   }
   function showRoad() {
+    if (!$('road-view').hidden) {
+      leaveRoad();
+      return;
+    }
     state.active='road'; state.selected=null; state.hovered=null; showDetail(null);
     $('scene-shell').hidden=true; search.closest('.search').hidden=true; $('road-view').hidden=false;
     buildNav();
+  }
+  function leaveRoad() {
+    $('road-view').hidden=true; $('scene-shell').hidden=false; search.closest('.search').hidden=false;
+    state.active='trinkets';
+    resize(); applySearch(); resetCamera(); buildNav(); updateStatus();
   }
   function centerEntry(entry) { state.navigationDuringZoom=null; const c=viewportCenter(); state.targetX=c.x-entry.x*state.scale; state.targetY=c.y-entry.y*state.scale; }
   function zoom(delta,x,y) {
@@ -274,7 +303,7 @@
     const matching=state.matchingCount;
     const showTrinkets=state.trinketSource && state.active==='trinkets';
     const showPool=state.pool && ['items','active'].includes(state.active);
-    $('status').textContent=showTrinkets ? tr(`${matching} trinket${matching===1?'':'s'} pour cette source`,`${matching} trinket${matching===1?'':'s'} for this source`) : showPool ? tr(`${matching} objet${matching===1?'':'s'} dans ce pool`,`${matching} item${matching===1?'':'s'} in this pool`) : state.query ? tr(`${matching} résultat${matching===1?'':'s'}`,`${matching} result${matching===1?'':'s'}`) : tr(`${state.entries.length} entrées à explorer`,`${state.entries.length} entries to explore`);
+    $('status').textContent=showTrinkets ? tr(`${matching} trinket${matching===1?'':'s'} pour cette source`,`${matching} trinket${matching===1?'':'s'} for this source`) : showPool ? tr(`${matching} objet${matching===1?'':'s'} dans ce pool`,`${matching} item${matching===1?'':'s'} in this pool`) : state.query ? tr(`${matching} résultat${matching===1?'':'s'}`,`${matching} result${matching===1?'':'s'}`) : tr(`${state.entries.length} élément${state.entries.length===1?'':'s'}`,`${state.entries.length} item${state.entries.length===1?'':'s'}`);
   }
   function matches(e) { return e.searchMatch; }
   function applySearch() {
@@ -323,7 +352,7 @@
       drawMark(entry,img,sx,sy);
       return entry.anim!==desired;
     }
-    const sizeScale=(state.scale+entry.anim*WikiScene.pixelScale(1,state.dpr))*WikiScene.searchScale(entry.searchVisibility), divisor=entry.group==='items'||entry.group==='active'?img.naturalWidth/32:1;
+    const sizeScale=(state.scale+entry.anim*WikiScene.pixelScale(1,state.dpr))*WikiScene.searchScale(entry.searchVisibility), divisor=imageDivisor(entry,img);
     const w=img.naturalWidth/divisor*sizeScale,h=img.naturalHeight/divisor*sizeScale;
     const companion=entry.companion ? imageFor(entry.companion) : null;
     const companionWidth=companion ? companion.naturalWidth*sizeScale : 0;
@@ -369,7 +398,8 @@
     const adX=Math.round(state.x*state.dpr)/state.dpr;
     const adY=Math.round((state.y-130*state.scale)*state.dpr)/state.dpr;
     $('ad-slot').style.transform=`translate(${adX}px,${adY}px) scale(${state.scale})`;
-    const filterX=Math.round(state.x*state.dpr)/state.dpr, filterY=Math.round((state.y+trinketSourcesTop*state.scale)*state.dpr)/state.dpr;
+    const trinketGroup=groups.find(g=>g.key==='trinkets');
+    const filterX=Math.round((state.x+trinketGroup.x*state.scale)*state.dpr)/state.dpr, filterY=Math.round((state.y+(trinketGroup.y+trinketSourcesTop)*state.scale)*state.dpr)/state.dpr;
     $('trinket-buttons').style.transform=`translate(${filterX}px,${filterY}px) scale(${state.scale})`;
     const itemGroup=groups.find(g=>g.key==='items'), itemFilterX=Math.round((state.x+itemGroup.x*state.scale)*state.dpr)/state.dpr;
     $('item-pool-buttons').style.transform=`translate(${itemFilterX}px,${filterY}px) scale(${state.scale})`;
@@ -380,7 +410,7 @@
       const width=g.cols*g.cellW*state.scale;
       if(x < state.width && x+width > 0 && y > -80 && y < state.height+80) {
         ctx.fillStyle='#59483a';
-        ctx.font=`700 ${Math.max(28,36*state.scale)}px "DejaVu Sans"`;
+        ctx.font=`700 ${36*state.scale}px "DejaVu Sans"`;
         if (g===marks) ctx.fillText(g.titleEn,x,y,width);
         else ctx.fillText(g.titleEn,x,y);
       }
@@ -527,7 +557,7 @@
     if(entry.group===marks.key) showMarkIcons(sprite,entry);
     else sprite.append(icon(entry.img));
     head.append(sprite);
-    const heading=make('div');heading.append(make('span','eyebrow',entry.group==='chests'?tr('RAMASSABLES / COFFRES','PICKUPS / CHESTS'):groups.find(g=>g.key===entry.group).en.toUpperCase()),make('h2','',entry.name));
+    const heading=make('div');heading.append(make('span','eyebrow',entry.group==='chests'?'PICKUPS / CHESTS':groups.find(g=>g.key===entry.group).en.toUpperCase()),make('h2','',entry.name));
     if(state.lang==='fr' && entry.frName && entry.frName!==entry.name) heading.append(make('div','translated',entry.frName));
     const id=entry.group==='trinkets'?`ID 5.350.${entry.id}`:entry.group==='items'||entry.group==='active'?`ID 5.100.${entry.id}`:'';if(id)heading.append(make('div','id',id));head.append(heading);detail.append(head);
     if(entry.group==='trinkets') {
@@ -543,10 +573,10 @@
       sections=state.details.characters[entry.id]?.[versionIndex]||[];
     }
     else if(entry.group===marks.key) showMarkDetails(entry);
+    else if(entry.group==='rooms'||entry.group==='transformations') sections=entry.sections;
     else { const d=entry.descriptions||[],index=state.version==='rep'?1:2, fr=state.version==='rep'?3:4; const text=(state.lang==='fr'&&d[fr])?d[fr]:d[index];if(state.lang==='fr'&&!d[fr]&&text)missing=true;sections=[{title:'Effect',lines:(text||tr('Description pas encore disponible.','Description not yet available.')).split('#').filter(Boolean).map(t=>({en:t,fr:t,depth:0,bullet:true}))}]; }
     for(const section of sections) { if(!section.lines.length)continue;const box=make('section','detail-section');box.append(make('h3','',state.lang==='fr'?(titles[section.title]||section.title):section.title));for(const line of section.lines) { if(state.lang==='fr'&&!line.fr)missing=true;let text=state.lang==='fr'?(line.fr||line.en):line.en;if(state.lang==='fr'&&entry.group==='characters'&&line.fr){for(const [prefix,label] of [['Range:','Portée'],['Tears:','Cadence de tir'],['Shot speed:','Vitesse des projectiles'],['Speed:','Vitesse de déplacement'],['Pickups:','Ramassables'],['Items:','Objets']])if(line.en.startsWith(prefix)&&text.includes(':')){text=label+' : '+text.slice(text.indexOf(':')+1).trim();break;}}const p=make('p',line.bullet?'bullet':'',text);p.style.marginLeft=Math.min(line.depth,5)*12+'px';box.append(p); }detail.append(box); }
-    const url=entry.group===marks.key ? marks.sources[state.lang] : entry.url;
-    const footer=make('div','detail-footer');if(missing)footer.append(make('p','',tr('Certains passages restent en anglais lorsqu’aucune traduction locale n’est disponible.','Some translations are unavailable.')));if(url){const a=make('a','',tr('Voir la source ↗','View source ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';footer.append(a);}detail.append(footer);
+    if(missing){const footer=make('div','detail-footer');footer.append(make('p','',tr('Certains passages restent en anglais lorsqu’aucune traduction locale n’est disponible.','Some translations are unavailable.')));detail.append(footer);}
   }
   function position(e) {const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
   canvas.addEventListener('pointerdown',e=>{ if((e.button!==0&&e.button!==1)||state.pointer)return;if(e.button===1)e.preventDefault();const p=position(e);state.navigationDuringZoom=null;state.targetX=state.x;state.targetY=state.y;state.pointer={id:e.pointerId,button:e.button,startX:p.x,startY:p.y,lastX:p.x,lastY:p.y};state.dragging=false;canvas.setPointerCapture(e.pointerId); });
@@ -590,7 +620,10 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden) invalidate();});
   document.addEventListener('keydown',e=>{
     if(e.defaultPrevented || $('settings').open) return;
-    if (!$('road-view').hidden) return;
+    if (!$('road-view').hidden) {
+      if (e.key==='Escape' && !e.isComposing) { e.preventDefault(); leaveRoad(); }
+      return;
+    }
     if(e.key==='Escape' && !e.isComposing && search.value) {
       e.preventDefault();
       clearSearch();

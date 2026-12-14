@@ -1,0 +1,724 @@
+[
+  {
+    "id": 30001,
+    "name": "Normal Room",
+    "frName": "Salle normale",
+    "image": "Room_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Most rooms contain enemies, obstacles or pickups. Clear enemies to reopen the doors; some cleared rooms grant a pickup or chest.",
+            "fr": "La plupart des salles contiennent des ennemis, obstacles ou ramassables. Éliminez les ennemis pour rouvrir les portes ; certaines salles donnent un butin ou un coffre.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30002,
+    "name": "Closet",
+    "frName": "Placard",
+    "image": "Room_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "A rare, small normal room at a dead end, often containing a distinctive arrangement of pickups, objects or items.",
+            "fr": "Petite salle normale rare en cul-de-sac, contenant souvent une disposition particulière de ramassables, objets ou éléments du décor.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30003,
+    "name": "Boss Room",
+    "frName": "Salle de boss",
+    "image": "Boss_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "A boss guards the floor exit. Defeating it usually grants an item from the Boss pool and opens the way to the next floor.",
+            "fr": "Un boss garde la sortie de l'étage. Le vaincre donne généralement un objet du pool de boss et ouvre le passage vers l'étage suivant.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30004,
+    "name": "Mini-Boss Room",
+    "frName": "Salle de mini-boss",
+    "image": "Mini-Boss_Room_Icon.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Looks like a normal room and contains one of the Seven Deadly Sins. Its doors remain barred until the fight is won; it has no special entrance door.",
+            "fr": "Elle ressemble à une salle normale et contient l'un des sept péchés capitaux. Les portes restent bloquées pendant le combat ; elle n'a pas de porte d'entrée spéciale.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30005,
+    "name": "Treasure Room",
+    "frName": "Salle au trésor",
+    "image": "Treasure_Room_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Usually contains an item from the Treasure pool. The first floor's door is normally free; later doors generally require a key. Alternate floors offer two choices, one hidden.",
+            "fr": "Contient généralement un objet du pool Trésor. L'entrée du premier étage est normalement gratuite ; ensuite, elle demande généralement une clé. Les étages alternatifs proposent deux choix, dont un caché.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30006,
+    "name": "Silver Treasure Room",
+    "frName": "Salle au trésor argentée",
+    "image": "Silver_Treasure_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Found in Greed and Greedier modes. Its door is free and it contains an item from the Greed Boss pool.",
+            "fr": "Présente en modes Greed et Greedier. Son entrée est gratuite et elle contient un objet du pool de boss de Greed.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30007,
+    "name": "Devil Treasure Room",
+    "frName": "Salle au trésor démoniaque",
+    "image": "Devil_Treasure_Room_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Devil's Crown converts treasure rooms into rooms offering Devil pool items in exchange for health. It does not convert silver treasure rooms.",
+            "fr": "Devil's Crown transforme les salles au trésor en salles proposant des objets du pool du Diable contre de la santé. Les salles argentées ne sont pas transformées.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30008,
+    "name": "Shop",
+    "frName": "Boutique",
+    "image": "Shop_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Usually costs one key to enter. Spend coins on items and pickups; the selection depends on the shop and game mode.",
+            "fr": "L'entrée coûte généralement une clé. Dépensez vos pièces pour acheter des objets et ramassables ; la sélection dépend de la boutique et du mode de jeu.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30009,
+    "name": "Library",
+    "frName": "Bibliothèque",
+    "image": "Library_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Usually requires one key. It can contain books, cards, runes and trinkets.",
+            "fr": "Demande généralement une clé. Elle peut contenir des livres, cartes, runes et trinkets.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30010,
+    "name": "Planetarium",
+    "frName": "Planétarium",
+    "image": "Planetarium_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "An unlockable room with a celestial item from the Planetarium pool. Skipping Treasure Rooms increases its chance to appear; entering normally costs a key.",
+            "fr": "Salle à débloquer contenant un objet céleste du pool Planétarium. Ignorer des salles au trésor augmente ses chances d'apparition ; l'entrée coûte normalement une clé.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30011,
+    "name": "Arcade",
+    "frName": "Salle d'arcade",
+    "image": "Arcade_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Costs one coin to open and contains machines, beggars or other gambling opportunities. Its generation depends on the floor and the coins held on the previous floor.",
+            "fr": "Son ouverture coûte une pièce. Elle contient des machines, mendiants et autres jeux ; son apparition dépend de l'étage et des pièces possédées à l'étage précédent.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30012,
+    "name": "Challenge Room",
+    "frName": "Salle de défi",
+    "image": "Challenge_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Enter with total health at least equal to your number of heart containers. Taking the contents triggers three waves of enemies.",
+            "fr": "L'accès normal demande une santé totale au moins égale au nombre de réceptacles de cœur. Prendre le contenu déclenche trois vagues d'ennemis.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30013,
+    "name": "Boss Challenge Room",
+    "frName": "Salle de défi de boss",
+    "image": "Boss_Challenge_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "In Repentance, enter with at most one full heart of total health. Taking the Boss pool item triggers boss waves.",
+            "fr": "Dans Repentance, l'entrée demande au maximum un cœur entier de santé totale. Prendre l'objet du pool de boss déclenche des vagues de boss.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30014,
+    "name": "Curse Room",
+    "frName": "Salle maudite",
+    "image": "Curse_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "The spiked doorway damages Isaac on entry and exit. Contents can include enemies, red chests or Curse pool items; flight avoids entry damage.",
+            "fr": "Les pics de la porte blessent Isaac à l'entrée et à la sortie. La salle peut contenir des ennemis, coffres rouges ou objets du pool Malédiction ; le vol évite les dégâts à l'entrée.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30015,
+    "name": "Sacrifice Room",
+    "frName": "Salle de sacrifice",
+    "image": "Sacrifice_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Hurt yourself on the central spikes for a chance at rewards. Repeated sacrifices can yield special rewards or transport Isaac to the Dark Room.",
+            "fr": "Sacrifiez de la santé sur les pics centraux pour tenter d'obtenir des récompenses. Des sacrifices répétés peuvent produire des récompenses spéciales ou mener à Dark Room.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30016,
+    "name": "Vault",
+    "frName": "Coffre-fort",
+    "image": "Vault_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "A double-locked room normally requiring two keys. Its contents vary and may include chests, pickups, items or machines.",
+            "fr": "Salle à double serrure demandant normalement deux clés. Son contenu varie : coffres, ramassables, objets ou machines.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30017,
+    "name": "Dice Room",
+    "frName": "Salle de dé",
+    "image": "Dice_Room_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Normally costs two keys. Stepping on the die activates a reroll effect determined by its one to six pips.",
+            "fr": "Coûte normalement deux clés. Marcher sur le dé active un effet de redistribution déterminé par son nombre de points, de un à six.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30018,
+    "name": "Clean Bedroom",
+    "frName": "Chambre propre",
+    "image": "Double_Boarded_Room.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Bomb the boarded doorway to enter. The bed can restore health; bombing the carpet reveals a crawl space.",
+            "fr": "Faites exploser les planches de l'entrée. Le lit peut restaurer la santé ; une bombe sur le tapis révèle un passage secret.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30019,
+    "name": "Dirty Bedroom",
+    "frName": "Chambre sale",
+    "image": "Double_Boarded_Room.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Bomb the boarded doorway to enter. The bed can restore health; bombing the carpet reveals a trapdoor to the next floor.",
+            "fr": "Faites exploser les planches de l'entrée. Le lit peut restaurer la santé ; une bombe sur le tapis révèle une trappe vers l'étage suivant.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30020,
+    "name": "Secret Room",
+    "frName": "Salle secrète",
+    "image": "Secret_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Usually hidden among several adjacent rooms. Bomb a valid shared wall to open it; contents often include pickups or shopkeepers.",
+            "fr": "Généralement cachée entre plusieurs salles adjacentes. Faites exploser un mur commun valide pour l'ouvrir ; elle contient souvent des ramassables ou des commerçants.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30021,
+    "name": "Super Secret Room",
+    "frName": "Salle super secrète",
+    "image": "Super_Secret_Room_Icon.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Usually borders a single normal room, often near the boss. Bomb a valid shared wall to reveal it; its contents vary.",
+            "fr": "Borde généralement une seule salle normale, souvent près du boss. Une bombe sur un mur commun valide la révèle ; son contenu varie.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30022,
+    "name": "Ultra Secret Room",
+    "frName": "Salle ultra secrète",
+    "image": "Ultra_Secret_Room_Icon.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Reach it through a suitable Red Room or by specific teleportation. It can contain an item from the Ultra Secret pool and other rewards.",
+            "fr": "Accédez-y depuis une salle rouge appropriée ou par certaines téléportations. Elle peut contenir un objet du pool Ultra Secret et d'autres récompenses.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30023,
+    "name": "Crawl Space",
+    "frName": "Passage secret",
+    "image": "Secret_Trap_Door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "A hidden underground area reached through certain trapdoors, rocks or other effects. It can contain pickups, chests or items, and rarely leads to a Black Market.",
+            "fr": "Zone souterraine cachée accessible par certaines trappes, pierres ou autres effets. Elle peut contenir butin, coffres ou objets, et mène rarement à un marché noir.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30024,
+    "name": "Black Market",
+    "frName": "Marché noir",
+    "image": "Black_Market_Icon.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "A rare area reached from a crawl space. It sells items for heart containers and contains a trapdoor to the next floor.",
+            "fr": "Zone rare accessible depuis un passage secret. Elle vend des objets contre des réceptacles de cœur et possède une trappe vers l'étage suivant.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30025,
+    "name": "I AM ERROR Room",
+    "frName": "Salle I AM ERROR",
+    "image": "Error_Room_Icon.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Reached by certain teleport effects or by opening a Red Room beyond the map boundary. It contains rewards and a trapdoor; leave by the trapdoor or teleportation.",
+            "fr": "Accessible par certains effets de téléportation ou en créant une salle rouge au-delà des limites de la carte. Elle contient des récompenses et une trappe ; sortez par celle-ci ou téléportez-vous.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30026,
+    "name": "Devil Room",
+    "frName": "Salle du Diable",
+    "image": "Devil_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "May appear after a boss. It offers Devil deals, usually items in exchange for health, and may instead contain other rewards or a fight.",
+            "fr": "Peut apparaître après un boss. Elle propose des pactes, généralement des objets contre de la santé, et peut aussi contenir d'autres récompenses ou un combat.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30027,
+    "name": "Angel Room",
+    "frName": "Salle de l'Ange",
+    "image": "Angel_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Can replace a Devil Room when its conditions are met. It offers angelic rewards and an angel statue that can be bombed to start a fight.",
+            "fr": "Peut remplacer une salle du Diable lorsque ses conditions sont réunies. Elle propose des récompenses angéliques et une statue que l'on peut bombarder pour déclencher un combat.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30028,
+    "name": "Boss Rush",
+    "frName": "Boss Rush",
+    "image": "Boss_Rush_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Defeat Mom within 20 minutes to open the entrance. Choose an item, then fight successive waves of bosses for another reward.",
+            "fr": "Vainquez Mom en moins de 20 minutes pour ouvrir l'entrée. Choisissez un objet, puis affrontez des vagues successives de boss pour une autre récompense.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30029,
+    "name": "Blue Womb Entrance",
+    "frName": "Entrée du Blue Womb",
+    "image": "blue_womb_entrance.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "After unlocking Hush, defeat Mom's Heart or It Lives within 30 minutes to reveal the entrance to the Blue Womb.",
+            "fr": "Après avoir débloqué Hush, vainquez Mom's Heart ou It Lives en moins de 30 minutes pour révéler l'entrée du Blue Womb.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30030,
+    "name": "Red Room",
+    "frName": "Salle rouge",
+    "image": "Red_Room_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Created at a valid red door outline with Red Key, Cracked Key, Soul of Cain or similar effects. It can be a normal or special room.",
+            "fr": "Créée sur un contour de porte rouge valide avec Red Key, Cracked Key, Soul of Cain ou un effet similaire. Elle peut être normale ou spéciale.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30031,
+    "name": "Angel Shop",
+    "frName": "Boutique angélique",
+    "image": "Angel_Room_Icon.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "The Stairway creates a ladder in the starting room leading to a shop selling Angel pool items for coins. The ladder disappears when you leave the starting room.",
+            "fr": "The Stairway crée dans la salle de départ une échelle vers une boutique vendant des objets du pool Ange contre des pièces. L'échelle disparaît en quittant la salle de départ.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30032,
+    "name": "Secret Shop",
+    "frName": "Boutique secrète",
+    "image": "Secret_Shop_Trapdoor.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Buying Member Card opens a trapdoor in the shop to a lower shop with a wider, often expensive selection.",
+            "fr": "L'achat de Member Card ouvre dans la boutique une trappe vers une boutique souterraine proposant un choix plus large et souvent coûteux.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30033,
+    "name": "Mega Satan Arena",
+    "frName": "Arène de Mega Satan",
+    "image": "Mega_Satan_Door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "The large door in the starting room of The Chest or Dark Room leads to Mega Satan. It normally requires the two Key Pieces or another way to open the door.",
+            "fr": "La grande porte de la salle de départ de The Chest ou Dark Room mène à Mega Satan. Elle demande normalement les deux morceaux de clé ou un autre moyen de l'ouvrir.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30034,
+    "name": "A Strange Door",
+    "frName": "Porte étrange",
+    "image": "A_Strange_Door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "The door in Depths II leads toward the Ascent and Home after the relevant route has been unlocked. It normally consumes The Polaroid, The Negative or Faded Polaroid.",
+            "fr": "Cette porte de Depths II mène vers l'Ascension et Home après déblocage de la route. Elle consomme normalement The Polaroid, The Negative ou Faded Polaroid.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30035,
+    "name": "Secret Exits",
+    "frName": "Sorties secrètes",
+    "image": "Downpour_entrance_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "Special exits to the alternate path appear after bosses once unlocked. Depending on the door, entry costs a key, bombs or health.",
+            "fr": "Des sorties spéciales vers la route alternative apparaissent après certains boss une fois débloquées. Selon la porte, l'accès coûte une clé, des bombes ou de la santé.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30036,
+    "name": "Grave Room",
+    "frName": "Salle des tombes",
+    "image": "Room_door_locked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "A special Dark Room room containing one to three dirt patches. Dig here with Mom's Shovel to unlock The Forgotten.",
+            "fr": "Salle particulière de Dark Room contenant une à trois plaques de terre. Creusez avec Mom's Shovel pour débloquer The Forgotten.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30037,
+    "name": "Mirror Room",
+    "frName": "Salle du miroir",
+    "image": "Mirror_door.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "On Downpour II or Dross II, enter the mirror as The Lost or another eligible ghost form to explore the mirrored floor and obtain Knife Piece 1.",
+            "fr": "À Downpour II ou Dross II, traversez le miroir sous la forme de The Lost ou d'un autre fantôme admissible pour explorer l'étage miroir et obtenir Knife Piece 1.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30038,
+    "name": "Mine Cart Room",
+    "frName": "Salle du wagonnet",
+    "image": "Mineshaft_door_blocked.png",
+    "sections": [
+      {
+        "title": "Overview",
+        "lines": [
+          {
+            "en": "On Mines II or Ashpit II, with Knife Piece 1, press the three yellow buttons to repair the track. The passage leads to Knife Piece 2 and a chase.",
+            "fr": "À Mines II ou Ashpit II, avec Knife Piece 1, activez les trois boutons jaunes pour réparer les rails. Le passage mène à Knife Piece 2 et à une poursuite.",
+            "depth": 0,
+            "bullet": false
+          }
+        ]
+      }
+    ]
+  }
+]
