@@ -252,7 +252,7 @@
     if(canvas.height!==height) canvas.height=height;
     alignFixedSprites(); invalidate();
   }
-  function viewportCenter() { const panel = !detail.hidden && innerWidth > 600 ? detail.getBoundingClientRect().width + 25 : 0; return {x:(state.width-panel)/2,y:state.height/2}; }
+  function viewportCenter() { const panel = !detail.hidden && innerWidth > 600 ? detail.getBoundingClientRect().width + 25 : 0; return {x:(state.width-panel)/2+(detail.classList.contains('detail-left')?panel:0),y:state.height/2}; }
   function resetCamera(immediate=false) {
     const center=WikiScene.sceneCenter(groups); if(!center)return;
     state.zoomLevel=1; state.targetScale=WikiScene.pixelScale(1,state.dpr);
@@ -549,7 +549,7 @@
   }
   function showDetail(entry, force=false) {
     if(entry===state.displayed&&!force)return;state.displayed=entry;
-    if(!entry) { detail.hidden=true;return; }
+    if(!entry) { detail.hidden=true;detail.classList.remove('detail-left');return; }
     detail.hidden=false;detail.replaceChildren();detail.scrollTop=0;
     const close=make('button','detail-close','×');close.type='button';close.setAttribute('aria-label',tr('Fermer la fiche','Close details'));close.onclick=()=>{state.selected=null;state.hovered=null;showDetail(null);invalidate();};detail.append(close);
     const head=make('div','detail-top'), sprite=make('div','detail-sprite');
@@ -579,10 +579,27 @@
     if(missing){const footer=make('div','detail-footer');footer.append(make('p','',tr('Certains passages restent en anglais lorsqu’aucune traduction locale n’est disponible.','Some translations are unavailable.')));detail.append(footer);}
   }
   function position(e) {const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  function positionDetail(p) {
+    if (innerWidth<=600) return;
+    const margin=25, width=Math.min(540,state.width*.48,state.width/2-margin);
+    const inRight=p.y>=margin && p.y<=state.height-margin && p.x>=state.width-margin-width && p.x<=state.width-margin;
+    detail.classList.toggle('detail-left',inRight);
+  }
   canvas.addEventListener('pointerdown',e=>{ if((e.button!==0&&e.button!==1)||state.pointer)return;if(e.button===1)e.preventDefault();const p=position(e);state.navigationDuringZoom=null;state.targetX=state.x;state.targetY=state.y;state.pointer={id:e.pointerId,button:e.button,startX:p.x,startY:p.y,lastX:p.x,lastY:p.y};state.dragging=false;canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove',e=>{ const p=position(e),drag=state.pointer;if(drag&&drag.id===e.pointerId){if(Math.hypot(p.x-drag.startX,p.y-drag.startY)>4)state.dragging=true;if(state.dragging){const dx=p.x-(drag.moved?drag.lastX:drag.startX),dy=p.y-(drag.moved?drag.lastY:drag.startY);WikiScene.pan(state,dx,dy);state.targetX=state.x;state.targetY=state.y;drag.moved=true;canvas.classList.add('dragging');setHover(null);invalidate();}drag.lastX=p.x;drag.lastY=p.y;}else if(!drag&&e.pointerType!=='touch'&&innerWidth>600)setHover(hit(p.x,p.y)); });
+  canvas.addEventListener('pointermove',e=>{ const p=position(e),drag=state.pointer;if(drag&&drag.id===e.pointerId){if(Math.hypot(p.x-drag.startX,p.y-drag.startY)>4)state.dragging=true;if(state.dragging){const dx=p.x-(drag.moved?drag.lastX:drag.startX),dy=p.y-(drag.moved?drag.lastY:drag.startY);WikiScene.panWithinBounds(state,groups,dx,dy);state.targetX=state.x;state.targetY=state.y;drag.moved=true;canvas.classList.add('dragging');setHover(null);invalidate();}drag.lastX=p.x;drag.lastY=p.y;}else if(!drag&&e.pointerType!=='touch'&&innerWidth>600){const entry=hit(p.x,p.y);if(entry)positionDetail(p);setHover(entry);} });
   function endPointer(e,cancelled=false){ const drag=state.pointer;if(!drag||drag.id!==e.pointerId)return;const p=position(e);if(!state.dragging&&!cancelled&&drag.button===0){const entry=hit(p.x,p.y);state.selected=state.selected===entry?null:entry;if(e.pointerType==='touch')state.hovered=null;else state.hovered=entry;showDetail(state.hovered||state.selected,true);invalidate();}state.pointer=null;state.dragging=false;canvas.classList.remove('dragging'); }
-  canvas.addEventListener('pointerup',e=>endPointer(e));canvas.addEventListener('pointercancel',e=>endPointer(e,true));canvas.addEventListener('lostpointercapture',e=>endPointer(e,true));canvas.addEventListener('pointerleave',()=>{if(!state.pointer)setHover(null);});
+  canvas.addEventListener('pointerup',e=>endPointer(e));canvas.addEventListener('pointercancel',e=>endPointer(e,true));canvas.addEventListener('lostpointercapture',e=>endPointer(e,true));canvas.addEventListener('pointerleave',e=>{if(!state.pointer&&!detail.contains(e.relatedTarget))setHover(null);});
+  detail.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'||innerWidth<=600||e.buttons||e.target.closest('button,a,input,select,textarea'))return;
+    const p=position(e),entry=hit(p.x,p.y);
+    if(entry && entry!==state.displayed){positionDetail(p);setHover(entry);}
+  });
+  detail.addEventListener('pointerleave',e=>{if(!state.pointer && e.relatedTarget!==canvas)setHover(null);});
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'||innerWidth<=600||!detail.classList.contains('detail-left'))return;
+    const p=position(e), margin=25, width=Math.min(540,state.width*.48,state.width/2-margin);
+    if(p.y<margin||p.y>state.height-margin||p.x<state.width-margin-width||p.x>state.width-margin)detail.classList.remove('detail-left');
+  });
   canvas.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});
   canvas.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault();});
   canvas.addEventListener('wheel',e=>{e.preventDefault();const p=position(e);zoom(e.deltaY<0?1:-1,p.x,p.y);},{passive:false});

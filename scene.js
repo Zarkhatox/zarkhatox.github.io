@@ -61,14 +61,32 @@
     return centerTarget(scene, x, y, center);
   }
   // Les limites englobent toutes les grilles, leurs titres et leurs filtres.
-  function sceneCenter(groups) {
+  function sceneBounds(groups) {
     const populated = groups.filter(group => group.entries && group.entries.length);
     if (!populated.length) return null;
     const left = Math.min(...populated.map(group => group.x));
     const right = Math.max(...populated.map(group => group.x + Math.min(group.cols, group.entries.length) * group.cellW));
     const top = Math.min(...populated.map(group => group.y));
     const bottom = Math.max(...populated.map(group => group.y + (group.gridTop ?? 42) + Math.ceil(group.entries.length / group.cols) * group.cellH));
+    return {left,right,top,bottom};
+  }
+  function sceneCenter(groups) {
+    const bounds = sceneBounds(groups);
+    if (!bounds) return null;
+    const {left,right,top,bottom} = bounds;
     return {x:(left + right) / 2, y:(top + bottom) / 2};
+  }
+  // Garde une partie de la scène à l'écran sans bloquer le retour après un zoom.
+  function panWithinBounds(scene, groups, dx, dy) {
+    const bounds = sceneBounds(groups);
+    if (!bounds) return;
+    const minX = scene.width * .25 - bounds.right * scene.scale;
+    const maxX = scene.width * .75 - bounds.left * scene.scale;
+    const minY = scene.height * .25 - bounds.bottom * scene.scale;
+    const maxY = scene.height * .75 - bounds.top * scene.scale;
+    const x = Math.max(Math.min(scene.x, minX), Math.min(Math.max(scene.x, maxX), scene.x + dx));
+    const y = Math.max(Math.min(scene.y, minY), Math.min(Math.max(scene.y, maxY), scene.y + dy));
+    pan(scene, x - scene.x, y - scene.y);
   }
   // Limites de cellules dont le centre peut entrer dans la zone de dessin.
   function visibleCells(scene, group, margin) {
@@ -83,5 +101,5 @@
     const lastRow = Math.min(rows - 1, Math.floor((bottom - group.y - (group.gridTop ?? 42) - group.cellH / 2) / group.cellH));
     return firstCol <= lastCol && firstRow <= lastRow ? {firstCol,lastCol,firstRow,lastRow} : null;
   }
-  return { pixelScale, searchScale, zoomTargetLevel, zoomAt, pan, advanceCamera, groupTarget, centerTarget, sceneCenter, visibleCells };
+  return { pixelScale, searchScale, zoomTargetLevel, zoomAt, pan, panWithinBounds, advanceCamera, groupTarget, centerTarget, sceneCenter, visibleCells };
 });

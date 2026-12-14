@@ -1,4 +1,4 @@
-# Wikisaac — v1.3.1 alpha
+# Wikisaac — v1.3.2 alpha
 
 Wikisaac est un compagnon web non officiel pour **The Binding of Isaac: Repentance et Repentance+**. Il permet d’explorer les objets, trinkets, ramassables, personnages et marques de complétion sur une grande carte interactive.
 
@@ -8,7 +8,7 @@ Le wiki est disponible à l’adresse **[zarkhatox.github.io](https://zarkhatox.
 
 - Utilisez les boutons de catégories pour vous déplacer entre les grilles, puis sélectionnez une icône pour ouvrir sa fiche. Les coffres sont regroupés à droite des autres ramassables.
 - Les objets passifs, les objets actifs et les trinkets sont regroupés dans leurs grilles selon les couleurs de leurs sprites.
-- Faites glisser la carte pour la déplacer et utilisez la molette ou les boutons « − » et « + » pour choisir un zoom de 0,5×, 1× ou 2×. Le bouton « ⌂ » recentre la vue.
+- Faites glisser la carte pour la déplacer : son mouvement est limité pour conserver le contenu à proximité. Utilisez la molette ou les boutons « − » et « + » pour choisir un zoom de 0,5×, 1× ou 2×. Le bouton « ⌂ » recentre la vue.
 - Recherchez une fiche par son nom ou son identifiant. Le bouton **×** efface la recherche sans changer le cadrage ; **Échap** l’efface et recentre la vue à 1×.
 - Les boutons au-dessus des objets passifs filtrent les objets passifs et actifs par pool. Ceux au-dessus des trinkets filtrent ces derniers par source d’obtention.
 - La catégorie « Rooms » présente les types de salles, leurs conditions d’accès et leurs particularités, avec les portes ou les icônes correspondantes.

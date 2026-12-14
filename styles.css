@@ -76,10 +76,11 @@ body.web-app{display:flex;flex-direction:column}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .search-clear{display:grid;place-items:center;flex:none;width:34px;height:33px;padding:0;border:0;border-radius:4px;background:transparent;color:#786958;font-size:26px;line-height:1}
 .search-clear:hover,.search-clear:focus-visible{background:#d9c6a9;color:#944b3f}
+@media(min-width:601px){.detail.detail-left{left:25px;right:auto}}
 .search-clear[hidden]{display:none}
 
 /* La largeur de la fiche dépend de la place laissée à la grille. */
-.detail{container-type:inline-size;width:min(540px,48%)}
+.detail{container-type:inline-size;width:min(540px,48%,calc(50% - 25px))}
 .detail-top>div:last-child{min-width:0;overflow-wrap:anywhere}
 .detail-sprite.mark-pair{width:108px;height:68px;display:flex;align-items:center;justify-content:space-evenly}
 .mark-pair span{display:grid;justify-items:center;gap:4px;min-width:44px;font-size:10px;font-weight:700}
