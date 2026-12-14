@@ -3,14 +3,17 @@
 (() => {
   const $ = id => document.getElementById(id);
   const canvas = $('scene'), ctx = canvas.getContext('2d');
-  const detail = $('detail'), search = $('search');
+  const detail = $('detail'), search = $('search'), searchClear = $('search-clear');
+  const marks = { key:'completionMarks', en:'Completion Marks', titleEn:'Completion Marks', cols:3, cellW:120, cellH:78 };
   const groups = [
     { key:'trinkets', fr:'Trinkets', en:'Trinkets', titleFr:'Trinkets', titleEn:'Trinkets', cols:13, cellW:36, cellH:36 },
     { key:'items', fr:'Objets', en:'Items', titleFr:'Objets passifs', titleEn:'Passive items', cols:23, cellW:36, cellH:36 },
     { key:'active', fr:'Actifs', en:'Active', titleFr:'Objets actifs', titleEn:'Active items', cols:14, cellW:36, cellH:36 },
     { key:'pickups', fr:'Butin', en:'Pickups', titleFr:'Ramassables', titleEn:'Pickups', cols:5, cellW:36, cellH:36 },
+    { key:'chests', parent:'pickups', fr:'Coffres', en:'Chests', titleFr:'Coffres', titleEn:'Chests', hiddenNav:true, cols:3, cellW:56, cellH:50 },
     { key:'stats', en:'Attributes', hiddenNav:true, cols:7, cellW:36, cellH:36 },
-    { key:'characters', fr:'Personnages et attributs', en:'Characters & Attributes', titleEn:'Characters & Attributes', cols:6, cellW:76, cellH:64 }
+    { key:'characters', fr:'Personnages et attributs', en:'Characters & Attributes', titleEn:'Characters & Attributes', cols:6, cellW:76, cellH:64 },
+    marks
   ];
   const titles = {'Effect':'Effet','Effects':'Effets','Notes':'Notes','Interactions':'Interactions','Synergies':'Synergies','Unlock method':'Déblocage','Overview':'Présentation','Starting health':'Santé de départ','Stats':'Statistiques','Starting items':'Équipement de départ','Strategy':'Stratégie','General Strategies':'Stratégies','Item Interactions':'Interactions avec les objets','Item interactions':'Interactions avec les objets','Unlockable Items':'Objets à débloquer','Unlockable Achievements':'Succès à débloquer','Unlockable achievements':'Succès à débloquer','Unlockable Starting Items':'Objets de départ à débloquer','Trivia':'Anecdotes','Gallery':'Galerie','Favored Items':'Objets favorables','Favored items':'Objets favorables','Disfavored Items':'Objets défavorables','Unfavored items':'Objets défavorables','Good Items':'Objets utiles','Good items':'Objets utiles','Helpful Items':'Objets utiles','Helpful items':'Objets utiles','Bad Items':'Objets déconseillés','Bad items':'Objets déconseillés','Favorable items':'Objets favorables','Unfavorable items':'Objets défavorables','Unfavorable Items':'Objets défavorables','Neutral Items':'Objets neutres','Ineffective Items':'Objets sans effet','Situational Items':'Objets situationnels','Situational items':'Objets situationnels','Unlocking The Lost since Afterbirth':'Débloquer The Lost depuis Afterbirth','Unlocking The Lost in Rebirth':'Débloquer The Lost dans Rebirth','Notes on unlocking The Lost':'Notes sur le déblocage de The Lost','File Manipulation':'Modification des fichiers','Helpful Seeds For Rebirth':'Seeds utiles pour Rebirth','Shops':'Boutiques','Unlocking The Forgotten':'Débloquer The Forgotten','Poop Varieties':'Types de crottes','Throwable':'Peuvent être lancées','Non-Throwable':'Ne peuvent pas être lancées','Blood Clots':'Caillots de sang','Positive':'Avantages','Negative':'Inconvénients','Items':'Objets','Item Exclusion':"Exclusion d'objets",'Excluded Items':'Objets exclus','Offensive items':'Objets offensifs','Item quality':'Qualité des objets','Activated Collectibles':'Objets activables','Passive Collectibles':'Objets passifs'};
   titles.Interaction = 'Interaction';
@@ -34,19 +37,27 @@
   }
   function layout() {
     const byKey = Object.fromEntries(groups.map(g => [g.key,g]));
-    const trinkets=byKey.trinkets, items=byKey.items, active=byKey.active, pickups=byKey.pickups, stats=byKey.stats, chars=byKey.characters;
+    const trinkets=byKey.trinkets, items=byKey.items, active=byKey.active, pickups=byKey.pickups, chests=byKey.chests, stats=byKey.stats, chars=byKey.characters;
     Object.assign(trinkets,{x:0,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.trinketSources.length+1)/trinkets.cols)*36}); Object.assign(items,{x:trinkets.cols*trinkets.cellW+62,y:0,gridTop:trinketSourcesTop+4+Math.ceil((state.pools.length+1)/items.cols)*36});
     Object.assign(active,{x:items.x+items.cols*items.cellW+62,y:0,gridTop:52});
     Object.assign(pickups,{x:0,y:trinkets.gridTop+Math.ceil(trinkets.entries.length/trinkets.cols)*trinkets.cellH+48});
+    Object.assign(chests,{x:pickups.x+pickups.cols*pickups.cellW+62,y:pickups.y});
     Object.assign(stats,{x:active.x+active.cols*active.cellW+62,y:0,gridTop:52});
     Object.assign(chars,{x:stats.x,y:0,gridTop:stats.gridTop+Math.ceil(stats.entries.length/stats.cols)*stats.cellH+12});
+    Object.assign(marks,{x:chars.x,y:chars.y+chars.gridTop+Math.ceil(chars.entries.length/chars.cols)*chars.cellH+48,gridTop:52});
     for (const g of groups) g.entries.forEach((entry,i) => { entry.x=g.x+(i%g.cols)*g.cellW+g.cellW/2; entry.y=g.y+(g.gridTop ?? 42)+Math.floor(i/g.cols)*g.cellH+g.cellH/2; });
   }
+  function markIcon(key, hard=false, tainted=false) {
+    const prefix=key==='Void' || key==='Marks' ? (tainted?'Tainted_':'Repentance_') : '';
+    return `data/completion_marks/${prefix}Completion_${key}${hard?'_Hard':''}.png`;
+  }
   async function load() {
-    const files=['trinkets.tsv','items.tsv','item_descriptions.tsv','active_items.tsv','reference.tsv','characters.tsv','character_sources.tsv','reference_sources.tsv','details.json','item_pools.json','active_item_pools.json','trinket_obtainment.json'];
+    const files=['trinkets.tsv','items.tsv','item_descriptions.tsv','active_items.tsv','reference.tsv','characters.tsv','character_sources.tsv','reference_sources.tsv','details.json','item_pools.json','active_item_pools.json','trinket_obtainment.json','completion_marks.json'];
     const all=await Promise.all(files.map(read));
-    const [tsv,items,descs,active,refs,characters,charSources,refSources,details,pools,activePools,trinketSources]=all;
+    const [tsv,items,descs,active,refs,characters,charSources,refSources,details,pools,activePools,trinketSources,completion]=all;
     state.details=JSON.parse(details);
+    const {sources,marks:objectives,rewards}=JSON.parse(completion);
+    marks.sources=sources;
     const activePoolData=JSON.parse(activePools).pools;
     state.pools=JSON.parse(pools).pools.map(pool=>({...pool,ids:new Set([...pool.items,...activePoolData[pool.id]])}));
     state.trinketSources=JSON.parse(trinketSources).sources.map(source=>({...source,ids:new Set(source.items)}));
@@ -56,8 +67,13 @@
     const refUrls=new Map(rows(refSources).map(r=>[Number(r[0]),r[2] || r[1]]));
     for (const r of rows(tsv).slice(1)) { if (r.length<6) continue; const d=state.details.trinkets[r[0]] || {}; add('trinkets',r[0],r[1],`data/icons/${r[0]}.png`,{frName:d.nameFr || '',url:r[4],quote:r[2]}); }
     for (const r of rows(items)) { const d=descMap.get(Number(r[0])) || []; add(activeIds.has(Number(r[0]))?'active':'items',r[0],r[1],`data/items/collectibles_${r[0].padStart(3,'0')}.png`,{frName:d[5]||'',descriptions:d}); }
-    for (const r of rows(refs)) { if (r.length<7) continue; add(r[1]==='pickup'?'pickups':'stats',r[0],r[3],`data/reference_icons/${r[0]}.png`,{frName:r[4],descriptions:[r[0],r[5],r[5],r[6],r[6],r[4]],url:refUrls.get(Number(r[0]))}); }
-    for (const r of rows(characters)) add('characters',r[0],r[1],`data/character_icons/${r[0]}.png`,{url:charUrls.get(Number(r[0])),companion:[20015,20032].includes(Number(r[0]))?`data/character_companions/${r[0]}.png`:null});
+    for (const r of rows(refs)) { if (r.length<7) continue; add(r[1]==='pickup'?(r[2]==='chest'?'chests':'pickups'):'stats',r[0],r[3],`data/reference_icons/${r[0]}.png`,{frName:r[4],descriptions:[r[0],r[5],r[5],r[6],r[6],r[4]],url:refUrls.get(Number(r[0]))}); }
+    for (const r of rows(characters)) add('characters',r[0],r[1],`data/character_icons/${r[0]}.png`,{rewards:rewards[r[0]],tainted:r[1].startsWith('Tainted '),url:charUrls.get(Number(r[0])),companion:[20015,20032].includes(Number(r[0]))?`data/character_companions/${r[0]}.png`:null});
+    for (const objective of objectives) {
+      const {id,key,name,symbol,aliases=''}=objective;
+      const entry=add(marks.key,id,name,markIcon(key),{...objective,hard:markIcon(key,true)});
+      entry.searchText+=normalize(` ${symbol.en} ${symbol.fr} ${aliases} Completion Marks Marques de complétion Marque de complétion completionmarks`);
+    }
     for (const group of groups) group.entries=state.entries.filter(e=>e.group===group.key);
     layout(); applySearch(); buildNav(); buildPools(); buildTrinketSources(); resize(); resetCamera(true); updateStatus(); invalidate();
   }
@@ -101,10 +117,13 @@
   function buildNav() {
     const nav=$('navigation'); nav.replaceChildren();
     for (const group of groups) { if (group.hiddenNav) continue; const b=document.createElement('button'); b.type='button'; b.textContent=group.en; b.className=state.active===group.key?'active':''; b.addEventListener('click',()=>goTo(group.key)); nav.append(b); }
+    const road=document.createElement('button'); road.type='button'; road.textContent='Road to Dead God'; road.className=state.active==='road'?'active':''; road.addEventListener('click',showRoad); nav.append(road);
     search.placeholder=tr('Rechercher un objet...','Search for an item...'); search.setAttribute('aria-label',tr('Rechercher','Search'));
+    searchClear.title=tr('Effacer la recherche','Clear search'); searchClear.setAttribute('aria-label',searchClear.title);
     $('ad-slot').setAttribute('aria-label',tr('Espace publicitaire','Advertising space'));
     $('settings-button').title=tr('Options','Settings');
     $('feedback-button').textContent=tr('Effectuer un retour','Send feedback');
+    $('road-credit').textContent=tr('Image créée par u/imivani','Image created by u/imivani');
   }
   function updatePoolButtons() {
     for (const container of document.querySelectorAll('.pool-scene-buttons')) for (const button of container.children) button.setAttribute('aria-pressed',String(button.dataset.pool===(state.pool?.id || '')));
@@ -192,6 +211,7 @@
     }
   }
   function resize() {
+    if (!$('road-view').hidden) return;
     const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio || 1;
     if (dpr!==state.dpr) {
       const ratio=WikiScene.pixelScale(1,dpr)/WikiScene.pixelScale(1,state.dpr);
@@ -202,6 +222,11 @@
       state.targetScale=WikiScene.pixelScale(state.zoomLevel,dpr);
     }
     state.width=rect.width; state.height=rect.height; state.dpr=dpr;
+    const markWidth=Math.max(100,Math.min(120,Math.floor((rect.width-8)/marks.cols)));
+    if (marks.entries && markWidth!==marks.cellW) {
+      marks.cellW=markWidth;
+      layout();
+    }
     const width=Math.max(1,Math.round(rect.width*state.dpr)), height=Math.max(1,Math.round(rect.height*state.dpr));
     if(canvas.width!==width) canvas.width=width;
     if(canvas.height!==height) canvas.height=height;
@@ -222,12 +247,21 @@
   }
   function goTo(key) {
     const g=groups.find(g=>g.key===key); if (!g || !g.entries) return;
+    if (!$('road-view').hidden) {
+      $('road-view').hidden=true; $('scene-shell').hidden=false; search.closest('.search').hidden=false;
+      resize();
+    }
     state.active=key;
     applySearch();
     state.navigationDuringZoom=state.scale!==state.targetScale ? g : null;
     const target=WikiScene.groupTarget(state,g,viewportCenter());
     state.targetX=target.x; state.targetY=target.y;
     buildNav(); updateStatus(); invalidate();
+  }
+  function showRoad() {
+    state.active='road'; state.selected=null; state.hovered=null; showDetail(null);
+    $('scene-shell').hidden=true; search.closest('.search').hidden=true; $('road-view').hidden=false;
+    buildNav();
   }
   function centerEntry(entry) { state.navigationDuringZoom=null; const c=viewportCenter(); state.targetX=c.x-entry.x*state.scale; state.targetY=c.y-entry.y*state.scale; }
   function zoom(delta,x,y) {
@@ -260,6 +294,24 @@
     state.matchingCount=count;
     return count===1 ? only : null;
   }
+  // Les deux difficultés partagent la même case et la même fiche.
+  function drawMark(entry, normal, sx, sy) {
+    const hard=imageFor(entry.hard);
+    if (!hard) return;
+    const scale=state.scale, snap=n=>Math.round(n*state.dpr)/state.dpr;
+    const size=(32*scale+8*entry.anim)*WikiScene.searchScale(entry.searchVisibility);
+    const height=size*normal.naturalHeight/normal.naturalWidth;
+    const top=snap(sy-9*scale-height/2), gap=2*scale;
+    ctx.save();
+    ctx.globalAlpha=.18+.82*entry.searchVisibility;
+    ctx.drawImage(normal,snap(sx-gap-size),top,size,height);
+    ctx.drawImage(hard,snap(sx+gap),top,size,height);
+    ctx.textAlign='center';
+    ctx.fillStyle=entry.anim ? '#944b3f' : '#59483a';
+    ctx.font=`700 ${11*scale}px "DejaVu Sans"`;
+    ctx.fillText(entry.label || entry.name,sx,sy+25*scale,(marks.cellW-4)*scale);
+    ctx.restore();
+  }
   function drawImage(entry, now) {
     const sx=state.x+entry.x*state.scale, sy=state.y+entry.y*state.scale;
     if (sx < -300 || sx > state.width+300 || sy < -300 || sy > state.height+300) return false;
@@ -267,6 +319,10 @@
     const isHovered=state.hovered===entry, isSelected=state.selected===entry;
     const desired=(isHovered?1:0)+(isSelected?1:0), dt=Math.min(1,(now-state.last)/60); entry.anim += (desired-entry.anim)*dt;
     if (Math.abs(entry.anim-desired)<.005) entry.anim=desired;
+    if (entry.group===marks.key) {
+      drawMark(entry,img,sx,sy);
+      return entry.anim!==desired;
+    }
     const sizeScale=(state.scale+entry.anim*WikiScene.pixelScale(1,state.dpr))*WikiScene.searchScale(entry.searchVisibility), divisor=entry.group==='items'||entry.group==='active'?img.naturalWidth/32:1;
     const w=img.naturalWidth/divisor*sizeScale,h=img.naturalHeight/divisor*sizeScale;
     const companion=entry.companion ? imageFor(entry.companion) : null;
@@ -318,7 +374,17 @@
     const itemGroup=groups.find(g=>g.key==='items'), itemFilterX=Math.round((state.x+itemGroup.x*state.scale)*state.dpr)/state.dpr;
     $('item-pool-buttons').style.transform=`translate(${itemFilterX}px,${filterY}px) scale(${state.scale})`;
     ctx.setTransform(state.dpr,0,0,state.dpr,0,0);ctx.clearRect(0,0,state.width,state.height);ctx.imageSmoothingEnabled=false;
-    for (const g of groups) { if (!g.titleEn) continue; const x=state.x+g.x*state.scale,y=state.y+(g.y+36)*state.scale; if(x < state.width && x+g.cols*g.cellW*state.scale > 0 && y > -80 && y < state.height+80){ctx.fillStyle='#59483a';ctx.font=`700 ${Math.max(28,36*state.scale)}px "DejaVu Sans"`;ctx.fillText(g.titleEn,x,y);} }
+    for (const g of groups) {
+      if (!g.titleEn) continue;
+      const x=state.x+g.x*state.scale,y=state.y+(g.y+36)*state.scale;
+      const width=g.cols*g.cellW*state.scale;
+      if(x < state.width && x+width > 0 && y > -80 && y < state.height+80) {
+        ctx.fillStyle='#59483a';
+        ctx.font=`700 ${Math.max(28,36*state.scale)}px "DejaVu Sans"`;
+        if (g===marks) ctx.fillText(g.titleEn,x,y,width);
+        else ctx.fillText(g.titleEn,x,y);
+      }
+    }
     let animating=cameraMoving || state.targetScale!==state.scale;
     const searchBlend=1-Math.exp(-12*Math.min((now-state.last)/1000,.1));
     let pending=0;
@@ -353,15 +419,115 @@
   }
   function setHover(entry) { if(state.hovered===entry)return;state.hovered=entry;showDetail(entry||state.selected);invalidate(); }
   function make(tag,classname,text) { const el=document.createElement(tag);if(classname)el.className=classname;if(text!==undefined)el.textContent=text;return el; }
+  function icon(src) {
+    const img=make('img');
+    img.src=src; img.alt='';
+    return img;
+  }
+  function markReward(character,mark) {
+    const {rewards,tainted}=character;
+    if (mark?.key==='Greed' && !tainted) return `Greed · ${rewards.Greed}\nGreedier · ${rewards.Greedier}`;
+    const key=tainted && mark?.taintedKey ? mark.taintedKey : mark?.key;
+    const reward=rewards[key || 'Full'];
+    if (!reward) return tr('Aucune récompense individuelle','No individual reward');
+    return typeof reward==='string' ? reward : reward[state.lang];
+  }
+  function markCondition(mark,tainted) {
+    if (!mark) return tainted
+      ? tr('Complétez les 34 post-it en Difficile, Greedier compris, pour obtenir Death Certificate.','Complete all 34 notes on Hard, including Greedier, for Death Certificate.')
+      : tr('Complétez les 17 post-it classiques en Difficile, Greedier compris, pour obtenir Mega Mush.','Complete all 17 regular notes on Hard, including Greedier, for Mega Mush.');
+    if (tainted) {
+      if (mark.taintedKey==='Path') return tr('Réunissez les marques d’Isaac, de ???, de Satan et du Bélier avec le même personnage.','Earn the Isaac, ???, Satan and The Lamb marks with the same character.');
+      if (mark.taintedKey==='Timed') return tr('Terminez Boss Rush et battez Hush avec le même personnage.','Clear Boss Rush and defeat Hush with the same character.');
+      if (mark.key==='Greed') return tr('Récompense en Greedier uniquement.','Greedier only.');
+      if (mark.key==='Heart') return tr('Le cœur en Difficile compte pour Death Certificate.','The Hard heart counts towards Death Certificate.');
+    } else {
+      if (mark.key==='Heart') return tr('Seul le mode Difficile débloque ces récompenses.','These rewards require Hard mode.');
+      if (mark.key==='Brimstone') return tr('Battez Méga Satan avec les 17 personnages classiques pour débloquer Mega Blast.','Defeat Mega Satan with all 17 regular characters to unlock Mega Blast.');
+    }
+    return '';
+  }
+  function showCharacterMarks(character) {
+    const box=make('section','detail-section character-marks');
+    const picker=make('div','mark-picker'), info=make('div','mark-info');
+    const title=tr('Marques de complétion','Completion marks');
+    picker.setAttribute('role','group'); picker.setAttribute('aria-label',title);
+    info.setAttribute('aria-live','polite');
+    for (const mark of [null,...marks.entries]) {
+      const label=mark ? mark.name : tr('Toutes en Difficile','All on Hard');
+      const reward=markReward(character,mark);
+      const button=make('button');
+      button.type='button'; button.title=label+' · '+reward;
+      button.setAttribute('aria-label',button.title);
+      const img=icon(markIcon(mark?.key || 'Marks',false,character.tainted));
+      button.append(img);
+      function selectMark() {
+        for (const b of picker.children) b.setAttribute('aria-pressed',String(b===button));
+        info.replaceChildren(make('strong','',label),make('span','',reward));
+        const condition=markCondition(mark,character.tainted);
+        if (condition) info.append(make('p','',condition));
+      }
+      button.setAttribute('aria-pressed','false');
+      button.onclick=selectMark;
+      picker.append(button);
+      if (!mark) selectMark();
+    }
+    box.append(make('h3','',title),picker,info);
+    detail.append(box);
+  }
+  function showMarkIcons(sprite,mark,tainted=false) {
+    sprite.classList.add('mark-pair');
+    const modes=mark.key==='Greed' ? ['Greed','Greedier'] : ['Normal',tr('Difficile','Hard')];
+    for (const [i,hard] of [false,true].entries()) {
+      const mode=make('span');
+      mode.append(icon(markIcon(mark.key,hard,tainted)),modes[i]);
+      sprite.append(mode);
+    }
+  }
+  function showMarkDetails(mark) {
+    const box=make('section','detail-section');
+    box.append(make('h3','',mark.symbol[state.lang]),make('p','',mark[state.lang]));
+    if (mark.key!=='Greed') box.append(make('p','',tr('Une victoire en Difficile valide aussi la marque normale.','A Hard win also earns the Normal mark.')));
+    if (state.version!=='rep') box.append(make('p','online-marks',tr('En ligne sur Repentance+, le bleu indique le mode Normal ou Greed et le violet le mode Difficile ou Greedier.','Online in Repentance+, blue means Normal or Greed and purple means Hard or Greedier.')));
+    detail.append(box);
+    const characters=groups.find(g=>g.key==='characters').entries;
+    for (const tainted of [false,true]) {
+      const section=make('section','detail-section');
+      const title=tainted ? tr('Récompenses Tainted','Tainted rewards') : tr('Récompenses classiques','Regular rewards');
+      section.append(make('h3','',title));
+      if (tainted && mark.key==='Void') {
+        const note=make('div','detail-sprite');
+        showMarkIcons(note,mark,true);
+        section.append(note);
+      }
+      const condition=markCondition(mark,tainted);
+      if (condition) section.append(make('p','',condition));
+      if (tainted && mark.key==='Heart') {
+        section.append(make('p','',tr('Aucune récompense individuelle.','No individual reward.')));
+      } else {
+        const list=make('ul','mark-rewards');
+        for (const character of characters) {
+          if (character.tainted!==tainted) continue;
+          const row=make('li');
+          row.append(icon(character.img),make('span','',character.name),make('strong','',markReward(character,mark)));
+          list.append(row);
+        }
+        section.append(list);
+      }
+      detail.append(section);
+    }
+  }
   function showDetail(entry, force=false) {
     if(entry===state.displayed&&!force)return;state.displayed=entry;
     if(!entry) { detail.hidden=true;return; }
     detail.hidden=false;detail.replaceChildren();detail.scrollTop=0;
     const close=make('button','detail-close','×');close.type='button';close.setAttribute('aria-label',tr('Fermer la fiche','Close details'));close.onclick=()=>{state.selected=null;state.hovered=null;showDetail(null);invalidate();};detail.append(close);
-    const head=make('div','detail-top'), sprite=make('div','detail-sprite'), img=document.createElement('img');
+    const head=make('div','detail-top'), sprite=make('div','detail-sprite');
     if(['trinkets','items','active'].includes(entry.group)) sprite.classList.add('detail-sprite-object');
-    img.src=entry.img;img.alt='';sprite.append(img);head.append(sprite);
-    const heading=make('div');heading.append(make('span','eyebrow',groups.find(g=>g.key===entry.group).en.toUpperCase()),make('h2','',entry.name));
+    if(entry.group===marks.key) showMarkIcons(sprite,entry);
+    else sprite.append(icon(entry.img));
+    head.append(sprite);
+    const heading=make('div');heading.append(make('span','eyebrow',entry.group==='chests'?tr('RAMASSABLES / COFFRES','PICKUPS / CHESTS'):groups.find(g=>g.key===entry.group).en.toUpperCase()),make('h2','',entry.name));
     if(state.lang==='fr' && entry.frName && entry.frName!==entry.name) heading.append(make('div','translated',entry.frName));
     const id=entry.group==='trinkets'?`ID 5.350.${entry.id}`:entry.group==='items'||entry.group==='active'?`ID 5.100.${entry.id}`:'';if(id)heading.append(make('div','id',id));head.append(heading);detail.append(head);
     if(entry.group==='trinkets') {
@@ -372,14 +538,19 @@
     const versionIndex=state.version==='rep'?0:state.version==='plus'?1:2;
     let sections=[];let missing=false;
     if(entry.group==='trinkets') { const d=state.details.trinkets[entry.id];if(d){if(d.quote){const quote=state.lang==='fr'?(d.quoteFr||d.quote):d.quote; detail.append(make('p','quote',`« ${quote} »`));if(state.lang==='fr'&&!d.quoteFr)missing=true;} sections=d.versions[versionIndex];} }
-    else if(entry.group==='characters') sections=state.details.characters[entry.id]?.[versionIndex]||[];
+    else if(entry.group==='characters') {
+      showCharacterMarks(entry);
+      sections=state.details.characters[entry.id]?.[versionIndex]||[];
+    }
+    else if(entry.group===marks.key) showMarkDetails(entry);
     else { const d=entry.descriptions||[],index=state.version==='rep'?1:2, fr=state.version==='rep'?3:4; const text=(state.lang==='fr'&&d[fr])?d[fr]:d[index];if(state.lang==='fr'&&!d[fr]&&text)missing=true;sections=[{title:'Effect',lines:(text||tr('Description pas encore disponible.','Description not yet available.')).split('#').filter(Boolean).map(t=>({en:t,fr:t,depth:0,bullet:true}))}]; }
     for(const section of sections) { if(!section.lines.length)continue;const box=make('section','detail-section');box.append(make('h3','',state.lang==='fr'?(titles[section.title]||section.title):section.title));for(const line of section.lines) { if(state.lang==='fr'&&!line.fr)missing=true;let text=state.lang==='fr'?(line.fr||line.en):line.en;if(state.lang==='fr'&&entry.group==='characters'&&line.fr){for(const [prefix,label] of [['Range:','Portée'],['Tears:','Cadence de tir'],['Shot speed:','Vitesse des projectiles'],['Speed:','Vitesse de déplacement'],['Pickups:','Ramassables'],['Items:','Objets']])if(line.en.startsWith(prefix)&&text.includes(':')){text=label+' : '+text.slice(text.indexOf(':')+1).trim();break;}}const p=make('p',line.bullet?'bullet':'',text);p.style.marginLeft=Math.min(line.depth,5)*12+'px';box.append(p); }detail.append(box); }
-    const footer=make('div','detail-footer');if(missing)footer.append(make('p','',tr('Certains passages restent en anglais lorsqu’aucune traduction locale n’est disponible.','Some translations are unavailable.')));if(entry.url){const a=make('a','',tr('Voir la source ↗','View source ↗'));a.href=entry.url;a.target='_blank';a.rel='noopener noreferrer';footer.append(a);}detail.append(footer);
+    const url=entry.group===marks.key ? marks.sources[state.lang] : entry.url;
+    const footer=make('div','detail-footer');if(missing)footer.append(make('p','',tr('Certains passages restent en anglais lorsqu’aucune traduction locale n’est disponible.','Some translations are unavailable.')));if(url){const a=make('a','',tr('Voir la source ↗','View source ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';footer.append(a);}detail.append(footer);
   }
   function position(e) {const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
   canvas.addEventListener('pointerdown',e=>{ if((e.button!==0&&e.button!==1)||state.pointer)return;if(e.button===1)e.preventDefault();const p=position(e);state.navigationDuringZoom=null;state.targetX=state.x;state.targetY=state.y;state.pointer={id:e.pointerId,button:e.button,startX:p.x,startY:p.y,lastX:p.x,lastY:p.y};state.dragging=false;canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove',e=>{ const p=position(e),drag=state.pointer;if(drag&&drag.id===e.pointerId){if(Math.hypot(p.x-drag.startX,p.y-drag.startY)>4)state.dragging=true;if(state.dragging){const dx=p.x-(drag.moved?drag.lastX:drag.startX),dy=p.y-(drag.moved?drag.lastY:drag.startY);WikiScene.pan(state,dx,dy);state.targetX=state.x;state.targetY=state.y;drag.moved=true;canvas.classList.add('dragging');setHover(null);invalidate();}drag.lastX=p.x;drag.lastY=p.y;}else if(!drag&&e.pointerType!=='touch')setHover(hit(p.x,p.y)); });
+  canvas.addEventListener('pointermove',e=>{ const p=position(e),drag=state.pointer;if(drag&&drag.id===e.pointerId){if(Math.hypot(p.x-drag.startX,p.y-drag.startY)>4)state.dragging=true;if(state.dragging){const dx=p.x-(drag.moved?drag.lastX:drag.startX),dy=p.y-(drag.moved?drag.lastY:drag.startY);WikiScene.pan(state,dx,dy);state.targetX=state.x;state.targetY=state.y;drag.moved=true;canvas.classList.add('dragging');setHover(null);invalidate();}drag.lastX=p.x;drag.lastY=p.y;}else if(!drag&&e.pointerType!=='touch'&&innerWidth>600)setHover(hit(p.x,p.y)); });
   function endPointer(e,cancelled=false){ const drag=state.pointer;if(!drag||drag.id!==e.pointerId)return;const p=position(e);if(!state.dragging&&!cancelled&&drag.button===0){const entry=hit(p.x,p.y);state.selected=state.selected===entry?null:entry;if(e.pointerType==='touch')state.hovered=null;else state.hovered=entry;showDetail(state.hovered||state.selected,true);invalidate();}state.pointer=null;state.dragging=false;canvas.classList.remove('dragging'); }
   canvas.addEventListener('pointerup',e=>endPointer(e));canvas.addEventListener('pointercancel',e=>endPointer(e,true));canvas.addEventListener('lostpointercapture',e=>endPointer(e,true));canvas.addEventListener('pointerleave',()=>{if(!state.pointer)setHover(null);});
   canvas.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});
@@ -387,7 +558,27 @@
   canvas.addEventListener('wheel',e=>{e.preventDefault();const p=position(e);zoom(e.deltaY<0?1:-1,p.x,p.y);},{passive:false});
   for (const filter of document.querySelectorAll('.scene-filter-buttons')) filter.addEventListener('wheel',e=>{e.preventDefault();const p=position(e);zoom(e.deltaY<0?1:-1,p.x,p.y);},{passive:false});
   $('zoom-in').onclick=()=>{const c=viewportCenter();zoom(1,c.x,c.y);};$('zoom-out').onclick=()=>{const c=viewportCenter();zoom(-1,c.x,c.y);};$('home').onclick=()=>resetCamera();
-  search.addEventListener('input',()=>{state.query=normalize(search.value.trim());const found=applySearch();if(state.hovered&&!matches(state.hovered))setHover(null);updateStatus();if(state.query&&found){state.active=found.group==='stats'?'characters':found.group;centerEntry(found);buildNav();}invalidate();});
+  search.addEventListener('input',()=>{
+    searchClear.hidden=!search.value;
+    state.query=normalize(search.value.trim());
+    const found=applySearch();
+    if(state.hovered&&!matches(state.hovered))setHover(null);
+    updateStatus();
+    if(state.query && found) {
+      state.active=found.group==='stats'?'characters':(groups.find(g=>g.key===found.group).parent || found.group);
+      centerEntry(found);
+      buildNav();
+    } else if(state.query && marks.entries?.some(matches) && !state.entries.some(e=>matches(e) && e.group!==marks.key)) {
+      goTo(marks.key);
+    }
+    invalidate();
+  });
+  function clearSearch() {
+    search.value='';
+    search.dispatchEvent(new Event('input', {bubbles:true}));
+    search.focus({preventScroll:true});
+  }
+  searchClear.addEventListener('click',clearSearch);
   $('settings-button').onclick=()=>{$('language').value=state.lang;$('version').value=state.version;$('settings').showModal();};
   $('language').onchange=e=>{state.lang=e.target.value;document.documentElement.lang=state.lang;save();buildNav();buildPools();buildTrinketSources();updateStatus();showDetail(state.displayed,true);invalidate();};
   $('version').onchange=e=>{state.version=e.target.value;save();showDetail(state.displayed,true);};
@@ -397,7 +588,23 @@
   if(typeof ResizeObserver!=='undefined') new ResizeObserver(resize).observe(canvas);
   if(typeof ResizeObserver!=='undefined') new ResizeObserver(alignFixedSprites).observe(document.querySelector('.topbar'));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden) invalidate();});
-  document.addEventListener('keydown',e=>{if(e.defaultPrevented||$('settings').open)return;if(e.target.closest('button,input,select,textarea,[contenteditable]:not([contenteditable="false"])'))return;const altGraph=e.getModifierState('AltGraph');if(e.metaKey||((e.ctrlKey||e.altKey)&&!altGraph))return;if(Array.from(e.key).length===1||e.key==='Dead'||e.key==='Process'){search.focus({preventScroll:true});return;}if(e.key==='Escape'){state.selected=null;state.hovered=null;showDetail(null);invalidate();}else if(e.key==='Home'){e.preventDefault();$('home').click();}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const group=groups.find(g=>g.key===(state.selected?.group||state.active));if(!group.entries)return;const list=group.entries.filter(matches);if(!list.length)return;let i=list.indexOf(state.selected);if(i<0)i=0;else i=Math.max(0,Math.min(list.length-1,i+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-group.cols,ArrowDown:group.cols}[e.key])));state.selected=list[i];state.hovered=null;centerEntry(state.selected);showDetail(state.selected);invalidate();}});
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented || $('settings').open) return;
+    if (!$('road-view').hidden) return;
+    if(e.key==='Escape' && !e.isComposing && search.value) {
+      e.preventDefault();
+      clearSearch();
+      resetCamera();
+      return;
+    }
+    if(e.target.closest('button,input,select,textarea,[contenteditable]:not([contenteditable="false"])'))return;
+    const altGraph=e.getModifierState('AltGraph');
+    if(e.metaKey||((e.ctrlKey||e.altKey)&&!altGraph))return;
+    if(Array.from(e.key).length===1||e.key==='Dead'||e.key==='Process'){search.focus({preventScroll:true});return;}
+    if(e.key==='Escape'){state.selected=null;state.hovered=null;showDetail(null);invalidate();}
+    else if(e.key==='Home'){e.preventDefault();$('home').click();}
+    else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const group=groups.find(g=>g.key===(state.selected?.group||state.active));if(!group.entries)return;const list=group.entries.filter(matches);if(!list.length)return;let i=list.indexOf(state.selected);if(i<0)i=0;else i=Math.max(0,Math.min(list.length-1,i+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-group.cols,ArrowDown:group.cols}[e.key])));state.selected=list[i];state.hovered=null;centerEntry(state.selected);showDetail(state.selected);invalidate();}
+  });
   document.documentElement.lang=state.lang;
   load().catch(error=>{console.error(error);$('status').textContent=tr('Impossible de charger les données. Lancez le site avec un serveur local.','Unable to load the data. Run the site with a local server.');});
 })();

@@ -41,6 +41,8 @@
   // Calcule une cible valable aussi pendant une transition de zoom.
   function centerTarget(scene, x, y, center) {
     const finalScale = scene.targetScale || scene.scale;
+    // À l'échelle finale, l'ancre peut introduire une erreur d'arrondi d'un pixel.
+    if (scene.scale === finalScale) return { x:center.x - x * finalScale, y:center.y - y * finalScale };
     const ratio = scene.scale / finalScale;
     return {
       x: scene.anchorX + (center.x - x * finalScale - scene.anchorX) * ratio,

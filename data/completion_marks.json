@@ -1,0 +1,135 @@
+{
+  "sources": {
+    "en": "https://bindingofisaacrebirth.wiki.gg/wiki/Completion_Marks",
+    "fr": "https://bindingofisaacrebirth.wiki.gg/fr/wiki/Marques_de_Compl%C3%A9tion",
+    "icons": "https://bindingofisaacrebirth.wiki.gg/images/"
+  },
+  "marks": [
+    {
+      "id": 30001, "key": "Heart", "name": "Mom's Heart / It Lives!", "frName": "Cœur de Maman / Il est vivant !", "label": "Mom's Heart",
+      "symbol": {"en": "Heart", "fr": "Cœur"},
+      "en": "Defeat Mom’s Heart in Womb II or its variants. Once It Lives! replaces the heart, beating it earns the same mark.",
+      "fr": "Battez le Cœur de Maman dans l’Utérus II ou l’une de ses variantes. Une fois le cœur remplacé par « Il est vivant ! », vaincre ce boss donne la même marque.",
+      "aliases": "Womb Utero Scarred Womb"
+    },
+    {
+      "id": 30002, "key": "Cathedral", "name": "Isaac", "taintedKey": "Path",
+      "symbol": {"en": "Cross", "fr": "Croix"},
+      "en": "Take the beam of light after It Lives! to reach the Cathedral, then defeat Isaac.",
+      "fr": "Après la victoire contre « Il est vivant ! », empruntez le rayon de lumière pour rejoindre la Cathédrale et battez Isaac.",
+      "aliases": "Cathedral Cathédrale"
+    },
+    {
+      "id": 30003, "key": "Chest", "name": "???", "label": "??? (Blue Baby)", "taintedKey": "Path",
+      "symbol": {"en": "Polaroid", "fr": "Le Positif"},
+      "en": "Carry The Polaroid into the chest that appears after Isaac. Defeat ??? (Blue Baby) on the Chest floor.",
+      "fr": "Gardez le Polaroid et entrez dans le coffre qui apparaît après la victoire contre Isaac. Battez ??? (Blue Baby) à l’étage du Coffre.",
+      "aliases": "Blue Baby Bébé bleu Chest Coffre"
+    },
+    {
+      "id": 30004, "key": "Sheol", "name": "Satan", "taintedKey": "Path",
+      "symbol": {"en": "Inverted cross", "fr": "Croix inversée"},
+      "en": "Drop through the trapdoor after It Lives! to enter Sheol. Defeat Satan there.",
+      "fr": "Après la victoire contre « Il est vivant ! », descendez par la trappe vers le Shéol et battez Satan.",
+      "aliases": "Sheol"
+    },
+    {
+      "id": 30005, "key": "DarkRoom", "name": "The Lamb", "frName": "Le Bélier", "taintedKey": "Path",
+      "symbol": {"en": "Negative", "fr": "Le Négatif"},
+      "en": "With The Negative, enter the chest after Satan to reach the Dark Room. Defeat The Lamb.",
+      "fr": "Avec le Négatif, entrez dans le coffre après la victoire contre Satan pour rejoindre la Chambre noire. Battez le Bélier.",
+      "aliases": "Dark Room Chambre noire Agneau"
+    },
+    {
+      "id": 30006, "key": "Brimstone", "name": "Mega Satan", "frName": "Méga Satan",
+      "symbol": {"en": "Brimstone", "fr": "Soufre"},
+      "en": "Use both angel key pieces to open the golden gate in the first room of the Chest or Dark Room, then defeat Mega Satan.",
+      "fr": "Réunissez les deux morceaux de clé des anges. Ouvrez la porte dorée à l’entrée du Coffre ou de la Chambre noire et battez Méga Satan."
+    },
+    {
+      "id": 30007, "key": "BossRush", "name": "Boss Rush", "frName": "Ruée des boss", "taintedKey": "Timed",
+      "symbol": {"en": "Star", "fr": "Étoile"},
+      "en": "Beat Mom before 20 minutes, or 25 minutes in Mausoleum or Gehenna. Enter the opening, take an item and clear all the waves.",
+      "fr": "Battez Maman en moins de 20 minutes, ou 25 au Mausolée ou dans la Géhenne. Entrez dans la brèche, prenez un objet et éliminez toutes les vagues de boss.",
+      "aliases": "bossrush"
+    },
+    {
+      "id": 30008, "key": "BlueWomb", "name": "Hush", "frName": "Murmure", "taintedKey": "Timed",
+      "symbol": {"en": "Hush’s face", "fr": "Visage de Murmure"},
+      "en": "Once Blue Womb is unlocked, beat Mom’s Heart or It Lives! before 30 minutes. Enter the blue passage and defeat Hush.",
+      "fr": "Une fois l’Utérus bleu débloqué, battez le Cœur de Maman ou « Il est vivant ! » en moins de 30 minutes. Empruntez le passage bleu et battez Murmure.",
+      "aliases": "Blue Womb Utérus bleu"
+    },
+    {
+      "id": 30009, "key": "Greed", "name": "Ultra Greed / Ultra Greedier", "frName": "Ultra Avarice / Ultra Avarissime", "label": "Greed / Greedier", "taintedKey": "Greedier",
+      "symbol": {"en": "Cent sign", "fr": "Symbole du centime"},
+      "en": "Defeat Ultra Greed at the end of Greed mode. In Greedier, beat the extra phase, Ultra Greedier, to earn both rewards where available.",
+      "fr": "Battez Ultra Greed à la fin du mode Greed. En Greedier, vainquez aussi Ultra Greedier lors de la seconde phase pour obtenir les deux récompenses des personnages classiques."
+    },
+    {
+      "id": 30010, "key": "Void", "name": "Delirium",
+      "symbol": {"en": "Wrinkled paper", "fr": "Papier froissé"},
+      "en": "Enter the portal to the Void after Hush and defeat Delirium. The edges of the entire note tear and become bloodstained on Hard.",
+      "fr": "Après Murmure, empruntez le portail vers le Néant et battez Delirium. Les bords du post-it se déchirent et, en Difficile, se tachent de sang.",
+      "aliases": "The Void Le Néant Le Vide Délire post-it"
+    },
+    {
+      "id": 30011, "key": "Mother", "name": "Mother", "frName": "Mère",
+      "symbol": {"en": "Knife", "fr": "Couteau"},
+      "en": "Assemble both knife pieces. After Mom in Mausoleum II or Gehenna II, open the flesh door, defeat the heart and continue to Mother in Corpse II.",
+      "fr": "Assemblez les deux morceaux du couteau. Après Maman au Mausolée II ou dans la Géhenne II, ouvrez la porte de chair, battez le cœur puis vainquez Mère au Cadavre II.",
+      "aliases": "Corpse Cadavre"
+    },
+    {
+      "id": 30012, "key": "Beast", "name": "The Beast", "frName": "La Bête",
+      "symbol": {"en": "Dad’s Note", "fr": "Note de Papa"},
+      "en": "Take Dad’s Note to start the Ascent. Back at Home, defeat Dogma, the Ultra Harbingers and finally The Beast.",
+      "fr": "Ramassez la Note de Papa pour entamer l’Ascension. De retour à la Maison, battez Dogma, les quatre cavaliers puis la Bête.",
+      "aliases": "Dad's Note Home Maison Ascent Ascension"
+    }
+  ],
+  "rewards": {
+    "20001": {"Heart": "Lost Baby", "Cathedral": "Isaac's Tears", "Chest": "D20", "Sheol": "Mom's Knife", "DarkRoom": "Missing Poster", "Brimstone": "Cry Baby", "BossRush": "Isaac's Head", "BlueWomb": "Farting Baby", "Greed": "Lil Chest", "Greedier": "D1", "Void": "D Infinity", "Mother": "Meat Cleaver", "Beast": "Options?", "Full": "Buddy Baby"},
+    "20002": {"Heart": "Cute Baby", "Cathedral": "The Relic", "Chest": "Celtic Cross", "Sheol": "Guardian Angel", "DarkRoom": "Maggy's Faith", "Brimstone": "Red Baby", "BossRush": "Maggy's Bow", "BlueWomb": "Purity", "Greed": "Censer", "Greedier": "Glyph of Balance", "Void": "Eucharist", "Mother": "Yuck Heart", "Beast": "Candy Heart", "Full": "Colorful Baby"},
+    "20003": {"Heart": "Glass Baby", "Cathedral": "Sack of Pennies", "Chest": "Cain's Eye", "Sheol": "Bomb Bag", "DarkRoom": "Abel", "Brimstone": "Green Baby", "BossRush": "Cain's Other Eye", "BlueWomb": "D12", "Greed": "Evil Eye", "Greedier": "Sack of Sacks", "Void": "Silver Dollar", "Mother": "Guppy's Eye", "Beast": "A Pound of Flesh", "Full": "Picky Baby"},
+    "20004": {"Heart": "Shadow Baby", "Cathedral": "Guillotine", "Chest": "The Left Hand", "Sheol": "Judas' Tongue", "DarkRoom": "Curved Horn", "Brimstone": "Brown Baby", "BossRush": "Judas' Shadow", "BlueWomb": "Betrayal", "Greed": "My Shadow", "Greedier": "Eye of Belial", "Void": "Shade", "Mother": "Akeldama", "Beast": "Redemption", "Full": "Belial Baby"},
+    "20005": {"Heart": "Dead Baby", "Cathedral": "The D6", "Chest": "Fate", "Sheol": "Forget Me Now", "DarkRoom": "???'s Soul", "Brimstone": "Blue Baby", "BossRush": "???'s Only Friend", "BlueWomb": "Fate's Reward", "Greed": "Cracked Dice", "Greedier": "Meconium", "Void": "King Baby", "Mother": "Eternal D6", "Beast": "Montezuma's Revenge", "Full": "Hive Baby"},
+    "20006": {"Heart": "Crow Baby", "Cathedral": "Eve's Bird Foot", "Chest": "Sacrificial Dagger", "Sheol": "Razor Blade", "DarkRoom": "Black Lipstick", "Brimstone": "Lil' Baby", "BossRush": "Eve's Mascara", "BlueWomb": "Athame", "Greed": "Black Feather", "Greedier": "Crow Heart", "Void": "Dull Razor", "Mother": "Bird Cage", "Beast": "Cracked Orb", "Full": "Whore Baby"},
+    "20007": {"Heart": "Fighting Baby", "Cathedral": "Bloody Lust", "Chest": "Bloody Penny", "Sheol": "Blood Rights", "DarkRoom": "Samson's Lock", "Brimstone": "Rage Baby", "BossRush": "Samson's Chains", "BlueWomb": "Blind Rage", "Greed": "Lusty Blood", "Greedier": "Stem Cell", "Void": "Bloody Crown", "Mother": "Bloody Gust", "Beast": "Empty Heart", "Full": "Revenge Baby"},
+    "20008": {"Heart": "Begotten Baby", "Cathedral": "Satanic Bible", "Chest": "Abaddon", "Sheol": "Daemon's Tail", "DarkRoom": "Demon Baby", "Brimstone": "Black Baby", "BossRush": "The Nail", "BlueWomb": "Maw of the Void", "Greed": "Lilith", "Greedier": "Bat Wing", "Void": "Dark Prince's Crown", "Mother": "Devil's Crown", "Beast": "Lil Abaddon", "Full": "Sucky Baby"},
+    "20009": {"Heart": "Wrapped Baby", "Cathedral": "Lazarus' Rags", "Chest": "Store Credit", "Sheol": "Broken Ankh", "DarkRoom": "Pandora's Box", "Brimstone": "Long Baby", "BossRush": "Missing No.", "BlueWomb": "Empty Vessel", "Greed": "Key Bum", "Greedier": "Plan C", "Void": "Compound Fracture", "Mother": "Tinytoma", "Beast": "Astral Projection", "Full": "Dripping Baby"},
+    "20010": {"Heart": "Glitch Baby", "Cathedral": "Blank Card", "Chest": "Mysterious Paper", "Sheol": "Book of Secrets", "DarkRoom": "Mystery Sack", "Brimstone": "Yellow Baby", "BossRush": "Undefined", "BlueWomb": "Eden's Blessing", "Greed": "GB Bug", "Greedier": "Metronome", "Void": "Eden's Soul", "Mother": "'M", "Beast": "Everything Jar", "Full": "Cracked Baby"},
+    "20011": {"Heart": "-0- Baby", "Cathedral": "Isaac's Heart", "Chest": "The Body", "Sheol": "The Mind", "DarkRoom": "The Soul", "Brimstone": "White Baby", "BossRush": "D100", "BlueWomb": "Sworn Protector", "Greed": "Zodiac", "Greedier": "Dad's Lost Coin", "Void": "Holy Card", "Mother": "Lost Soul", "Beast": "Hungry Soul", "Full": "Godhead"},
+    "20012": {"Heart": "Goat Head Baby", "Cathedral": "Rune Bag", "Chest": "Cambion Conception", "Sheol": "Serpent's Kiss", "DarkRoom": "Succubus", "Brimstone": "Big Baby", "BossRush": "Immaculate Conception", "BlueWomb": "Incubus", "Greed": "Box of Friends", "Greedier": "Duality", "Void": "Euthanasia", "Mother": "Blood Puppy", "Beast": "C Section", "Full": "Dark Baby"},
+    "20013": {
+      "Heart": "Super Greed Baby",
+      "Cathedral": {"en": "Start with Wooden Nickel", "fr": "Départ avec Wooden Nickel"},
+      "Chest": "Deep Pockets",
+      "Sheol": {"en": "Start with Store Key", "fr": "Départ avec Store Key"},
+      "DarkRoom": "Karma", "Brimstone": "Noose Baby", "BossRush": "Sticky Nickel",
+      "BlueWomb": {"en": "Start with 1 coin and 3 Coin Hearts", "fr": "Départ avec 1 pièce et 3 cœurs-pièces"},
+      "Greed": "Rib of Greed", "Greedier": "Eye of Greed", "Void": "Crooked Penny", "Mother": "Keeper's Sack", "Beast": "Keeper's Box", "Full": "Sale Baby"
+    },
+    "20014": {"Heart": "Smelter", "Cathedral": "Locust of War", "Chest": "Locust of Famine", "Sheol": "Locust of Pestilence", "DarkRoom": "Locust of Death", "Brimstone": "Mort Baby", "BossRush": "Locust of Conquest", "BlueWomb": "Hushy", "Greed": "Brown Nugget", "Greedier": "Black Rune", "Void": "Void", "Mother": "Lil Portal", "Beast": "Worm Friend", "Full": "Apollyon Baby"},
+    "20015": {"Heart": "Marrow", "Cathedral": "Slipped Rib", "Chest": "Jaw Bone", "Sheol": "Pointy Rib", "DarkRoom": "Brittle Bones", "Brimstone": "Bound Baby", "BossRush": "Divorce Papers", "BlueWomb": "Hallowed Ground", "Greed": "Finger Bone", "Greedier": "Dad's Ring", "Void": "Book of the Dead", "Mother": "Bone Spurs", "Beast": "Spirit Shackles", "Full": "Bone Baby"},
+    "20016": {"Heart": "Wisp Baby", "Cathedral": "Book of Virtues", "Chest": "Blessed Penny", "Sheol": "Urn of Souls", "DarkRoom": "Alabaster Box", "Brimstone": "Glowing Baby", "BossRush": "Beth's Faith", "BlueWomb": "Divine Intervention", "Greed": "Soul Locket", "Greedier": "Vade Retro", "Void": "Star of Bethlehem", "Mother": "Revelation", "Beast": "Jar of Wisps", "Full": "Hope Baby"},
+    "20017": {"Heart": "Double Baby", "Cathedral": "The Stairway", "Chest": "Birthright", "Sheol": "Red Stew", "DarkRoom": "Damocles", "Brimstone": "Illusion Baby", "BossRush": "Rock Bottom", "BlueWomb": "Vanishing Twin", "Greed": "Inner Child", "Greedier": "Genesis", "Void": "Suplex!", "Mother": "Magic Skin", "Beast": "Friend Finder", "Full": "Solomon's Baby"},
+    "20018": {"Path": "Mom's Lock", "Brimstone": "Mega Chest", "Timed": "Soul of Isaac", "Greedier": "The Stars?", "Void": "Spindown Dice", "Mother": "Dice Bag", "Beast": "Glitched Crown"},
+    "20019": {"Path": "Holy Crown", "Brimstone": "Queen of Hearts", "Timed": "Soul of Magdalene", "Greedier": "The Lovers?", "Void": "Hypercoagulation", "Mother": "Mother's Kiss", "Beast": "Belly Jelly"},
+    "20020": {"Path": "Gilded Key", "Brimstone": "Gold Pill", "Timed": "Soul of Cain", "Greedier": "Wheel of Fortune?", "Void": "Bag of Crafting", "Mother": "Lucky Sack", "Beast": "Blue Key"},
+    "20021": {"Path": "Your Soul", "Brimstone": "Black Sack", "Timed": "Soul of Judas", "Greedier": "The Magician?", "Void": "Dark Arts", "Mother": "Number Magnet", "Beast": "Sanguine Bond"},
+    "20022": {"Path": "Dingle Berry", "Brimstone": "Charming Poop", "Timed": "Soul of ???", "Greedier": "The Emperor?", "Void": "IBS", "Mother": "Ring Cap", "Beast": "The Swarm"},
+    "20023": {"Path": "Strange Key", "Brimstone": "Horse Pill", "Timed": "Soul of Eve", "Greedier": "The Empress?", "Void": "Sumptorium", "Mother": "Lil Clot", "Beast": "Heartbreak"},
+    "20024": {"Path": "Temporary Tattoo", "Brimstone": "Crane Game", "Timed": "Soul of Samson", "Greedier": "Strength?", "Void": "Berserk!", "Mother": "Swallowed M80", "Beast": "Larynx"},
+    "20025": {"Path": "Wicked Crown", "Brimstone": "Hell Game", "Timed": "Soul of Azazel", "Greedier": "The Devil?", "Void": "Hemoptysis", "Mother": "Azazel's Stump", "Beast": "Azazel's Rage"},
+    "20026": {"Path": "Torn Pocket", "Brimstone": "Wooden Chest", "Timed": "Soul of Lazarus", "Greedier": "Judgement?", "Void": "Flip", "Mother": "Torn Card", "Beast": "Salvation"},
+    "20027": {"Path": "Nuh Uh!", "Brimstone": "Wild Card", "Timed": "Soul of Eden", "Greedier": "The World?", "Void": "Corrupted Data", "Mother": "Modeling Clay", "Beast": "TMTRAINER"},
+    "20028": {"Path": "Kid's Drawing", "Brimstone": "Haunted Chest", "Timed": "Soul of the Lost", "Greedier": "The Fool?", "Void": "Ghost Bombs", "Mother": "Crystal Key", "Beast": "Sacred Orb"},
+    "20029": {"Path": "The Twins", "Brimstone": "Fool's Gold", "Timed": "Soul of Lilith", "Greedier": "The High Priestess?", "Void": "Gello", "Mother": "Adoption Papers", "Beast": "Twisted Pair"},
+    "20030": {"Path": "Keeper's Bargain", "Brimstone": "Golden Penny", "Timed": "Soul of the Keeper", "Greedier": "The Hanged Man?", "Void": "Keeper's Kin", "Mother": "Cursed Penny", "Beast": "Strawman"},
+    "20031": {"Path": "Cricket Leg", "Brimstone": "Rotten Beggar", "Timed": "Soul of Apollyon", "Greedier": "The Tower?", "Void": "Abyss", "Mother": "Apollyon's Best Friend", "Beast": "Echo Chamber"},
+    "20032": {"Path": "Polished Bone", "Brimstone": "Golden Battery", "Timed": "Soul of the Forgotten", "Greedier": "Death?", "Void": "Decap Attack", "Mother": "Hollow Heart", "Beast": "Isaac's Tomb"},
+    "20033": {"Path": "Expansion Pack", "Brimstone": "Confessional", "Timed": "Soul of Bethany", "Greedier": "The Hierophant?", "Void": "Lemegeton", "Mother": "Beth's Essence", "Beast": "Vengeful Spirit"},
+    "20034": {"Path": "RC Remote", "Brimstone": "Golden Trinket", "Timed": "Soul of Jacob and Esau", "Greedier": "The Sun? + The Moon?", "Void": "Anima Sola", "Mother": "Found Soul", "Beast": "Esau Jr."}
+  }
+}
