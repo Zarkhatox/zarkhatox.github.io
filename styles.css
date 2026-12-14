@@ -138,3 +138,6 @@ body.web-app main{height:auto;flex:1;min-height:0}
   .topbar{flex-wrap:wrap}
   nav{order:3;flex-basis:100%}
 }
+
+/* La version du wiki est distincte du nom du jeu. */
+.brand .brand-version{margin-top:4px;color:#777;font-size:10px;letter-spacing:.04em}
